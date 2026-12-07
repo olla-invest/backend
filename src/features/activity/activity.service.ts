@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { ActivityEventDto } from './dto/record-activities.dto';
 
@@ -12,27 +11,15 @@ const LIMITER_SWEEP_SIZE = 5_000;
 /**
  * 회원 행동 이벤트 저장 (백오피스 서비스 현황의 핵심 기능 도달·탐색 깊이·재방문 원천).
  * 로그인 회원만 받는다. 익명 방문·세션·환경은 GA4 가 맡는다.
- *
- * ACTIVITY_COLLECT_ENABLED=true 인 환경에서만 저장한다. 꺼져 있으면(기본값) 형식 검사만 하고
- * 아무것도 쓰지 않으므로, 프론트가 먼저 배포돼도 DB 에 쌓이지 않는다.
+ * 프론트가 아직 보내지 않아도 서비스 현황은 해당 카드를 '이벤트 수집 전'으로 보여줄 뿐 오류가 나지 않는다.
  */
 @Injectable()
 export class ActivityService {
     private readonly windows = new Map<string, { startedAt: number; count: number }>();
-    private readonly collecting: boolean;
 
-    constructor(
-        private readonly prisma: PrismaService,
-        config: ConfigService,
-    ) {
-        this.collecting = String( config.get( 'ACTIVITY_COLLECT_ENABLED', 'false' ) ) === 'true';
-    }
+    constructor( private readonly prisma: PrismaService ) {}
 
     async record( userId: string, events: ActivityEventDto[], now = new Date() ) {
-        if ( !this.collecting ) {
-            return { collecting: false, accepted: 0, dropped: events.length };
-        }
-
         const allowed = this.take( userId, events.length, now.getTime() );
         const rows = events.slice( 0, allowed ).map( ( event ) => toRow( userId, event, now ) );
 
@@ -40,7 +27,7 @@ export class ActivityService {
             await this.prisma.userActivity.createMany( { data: rows } );
         }
 
-        return { collecting: true, accepted: rows.length, dropped: events.length - rows.length };
+        return { accepted: rows.length, dropped: events.length - rows.length };
     }
 
     /** 1분 고정 창에서 남은 만큼만 허용한다. */

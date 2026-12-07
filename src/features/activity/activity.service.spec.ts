@@ -66,21 +66,10 @@ describe( 'RecordActivitiesDto', () => {
 describe( 'ActivityService', () => {
     const now = new Date( '2026-12-07T06:30:00.000Z' );
 
-    const build = ( env: Record<string, string> = { ACTIVITY_COLLECT_ENABLED: 'true' } ) => {
+    const build = () => {
         const prisma = { userActivity: { createMany: jest.fn().mockResolvedValue( { count: 0 } ) } };
-        const config = { get: jest.fn( ( key: string, fallback?: string ) => env[ key ] ?? fallback ) };
-        return { service: new ActivityService( prisma as any, config as any ), prisma };
+        return { service: new ActivityService( prisma as any ), prisma };
     };
-
-    it( 'stores nothing unless ACTIVITY_COLLECT_ENABLED is true', async () => {
-        for ( const env of [ {}, { ACTIVITY_COLLECT_ENABLED: 'false' }, { ACTIVITY_COLLECT_ENABLED: '1' } ] ) {
-            const { service, prisma } = build( env );
-            const events = [ { name: 'filter_apply', sessionId: SESSION } ] as any;
-
-            await expect( service.record( 'user-1', events, now ) ).resolves.toEqual( { collecting: false, accepted: 0, dropped: 1 } );
-            expect( prisma.userActivity.createMany ).not.toHaveBeenCalled();
-        }
-    } );
 
     it( 'stores only the fields that belong to each event', async () => {
         const { service, prisma } = build();
@@ -131,7 +120,7 @@ describe( 'ActivityService', () => {
         const nextMinute = await service.record( 'user-1', batch, new Date( now.getTime() + 60_000 ) );
 
         expect( accepted ).toBe( EVENTS_PER_USER_PER_MINUTE );
-        expect( overLimit ).toEqual( { collecting: true, accepted: 0, dropped: 20 } );
+        expect( overLimit ).toEqual( { accepted: 0, dropped: 20 } );
         expect( otherUser.accepted ).toBe( 20 );
         expect( nextMinute.accepted ).toBe( 20 );
         // 저장할 것이 없으면 DB 를 부르지 않는다.
