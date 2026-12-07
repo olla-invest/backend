@@ -4,7 +4,9 @@ export type Route =
   | { name: 'members' }
   | { name: 'memberDetail'; userId: string }
   | { name: 'dashboard' }
-  | { name: 'service' };
+  | { name: 'service' }
+  | { name: 'admins' }
+  | { name: 'auditLogs' };
 
 // 정적 파일로 배포해도 서버 rewrite 없이 동작하도록 해시 라우팅을 쓴다.
 export function parseRoute(hash: string): Route {
@@ -13,6 +15,8 @@ export function parseRoute(hash: string): Route {
   if (detail) return { name: 'memberDetail', userId: detail[1] };
   if (path.startsWith('/dashboard')) return { name: 'dashboard' };
   if (path.startsWith('/service')) return { name: 'service' };
+  if (path.startsWith('/admins')) return { name: 'admins' };
+  if (path.startsWith('/audit-logs')) return { name: 'auditLogs' };
   return { name: 'members' };
 }
 

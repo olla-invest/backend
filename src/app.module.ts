@@ -20,6 +20,7 @@ import { SubscriptionModule } from './features/subscription/subscription.module'
 import { PaymentModule } from './features/payment/payment.module';
 import { MarketViewModule } from './features/market-view/market-view.module';
 import { AdminModule } from './features/admin/admin.module';
+import { ActivityModule } from './features/activity/activity.module';
 
 @Module( {
     imports: [
@@ -45,6 +46,7 @@ import { AdminModule } from './features/admin/admin.module';
         PaymentModule,
         MarketViewModule,
         AdminModule,
+        ActivityModule,
     ],
     providers: [
         {

@@ -89,6 +89,159 @@ export interface UnmaskedProfile {
   phone: string | null;
 }
 
+export interface AdminAccount extends Admin {
+  isActive: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export type AuditAction =
+  | 'LOGIN'
+  | 'USER_DETAIL_VIEW'
+  | 'USER_LIST_EXPORT'
+  | 'USER_UNMASK'
+  | 'USER_PLAN_CHANGE'
+  | 'USER_STATUS_CHANGE'
+  | 'USER_PASSWORD_RESET'
+  | 'USER_PROFILE_UPDATE'
+  | 'DASHBOARD_EXPORT'
+  | 'ADMIN_CREATE'
+  | 'ADMIN_UPDATE'
+  | 'ADMIN_PASSWORD_RESET'
+  | 'ADMIN_PASSWORD_CHANGE';
+
+export type AuditTarget =
+  | { type: 'user'; userId: string; username: string }
+  | { type: 'admin'; adminId: string; loginId: string; name: string }
+  | { type: 'scope'; label: string }
+  | null;
+
+export interface AuditLogRow {
+  logId: string;
+  createdAt: string;
+  action: AuditAction;
+  actionLabel: string;
+  description: string;
+  admin: { adminId: string; loginId: string; name: string };
+  target: AuditTarget;
+  reason: string | null;
+  success: boolean;
+  failureCode: string | null;
+  ipAddress: string | null;
+}
+
+export interface AuditLogListResponse {
+  logs: AuditLogRow[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}
+
+export interface Share {
+  key: string;
+  count: number;
+  share: number;
+}
+
+export interface DashboardPeriod {
+  from: string;
+  to: string;
+  days: number;
+}
+
+export interface DashboardSummary {
+  period: DashboardPeriod;
+  previousPeriod: DashboardPeriod;
+  generatedAt: string;
+  signups: {
+    current: number;
+    previous: number;
+    change: number;
+    changeRate: number | null;
+    byProvider: Share[];
+    topProvider: Share | null;
+  };
+  environment: {
+    basis: 'login';
+    loginHistorySince: string | null;
+    totalLogins: number;
+    devices: Share[];
+    os: Share[];
+  };
+  analytics: DashboardAnalytics;
+  behavior: DashboardBehavior;
+}
+
+export interface RetentionRate {
+  /** N일째가 다 지난 가입자 */
+  eligible: number;
+  returned: number;
+  rate: number | null;
+  previousRate: number | null;
+  changePp: number | null;
+}
+
+/** 프론트 행동 이벤트(POST /activities) 집계. 이벤트가 하나도 없으면 since 만 null 로 온다. */
+export type DashboardBehavior =
+  | { since: null }
+  | {
+      since: string;
+      activation: {
+        cohort: number;
+        windowOpen: number;
+        reached: number;
+        reachRate: number | null;
+        medianSecondsToFirstFilter: number | null;
+        firstFilterBuckets: Share[];
+        filtersPerSession: number | null;
+        activeUsers: number;
+        featureUsage: Share[];
+      };
+      depth: {
+        sessions: number;
+        detailSessions: number;
+        detailRate: number | null;
+        searches: number;
+        emptySearches: number;
+        emptySearchRate: number | null;
+        viewSwitches: Share[];
+        topEmptyQueries: Array<{ query: string; count: number }>;
+      };
+      retention: {
+        d7: RetentionRate;
+        d30: RetentionRate;
+        frequency: { from: string; to: string; activeUsers: number; buckets: Share[] };
+      };
+    };
+
+export interface Comparison {
+  current: number;
+  previous: number;
+  change: number;
+  changeRate: number | null;
+}
+
+/** GA4 지표. 연동 전(not_configured)·조회 실패(error)면 사유만 온다. */
+export type DashboardAnalytics =
+  | { status: 'not_configured' | 'error'; message: string }
+  | {
+      status: 'ok';
+      fetchedAt: string;
+      timeZone: string | null;
+      thresholded: boolean;
+      newUsers: Comparison;
+      /** 가입 완료(서비스 DB) ÷ 신규 사용자(GA4) × 100 */
+      signupConversion: { current: number | null; previous: number | null; changePp: number | null };
+      /** 활성 사용자 1명당 참여 시간 (초) */
+      avgEngagementSeconds: { current: number | null; previous: number | null; change: number | null };
+      activeUsers: { asOf: string; dau: number; wau: number; mau: number; avgDau: number };
+      stickiness: number | null;
+      timeBands: Share[];
+      hourlySessions: number[];
+      resolutions: Share[];
+    };
+
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);

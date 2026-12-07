@@ -34,6 +34,8 @@ import {
     maskPhone,
     normalizePhone,
 } from './utils/masking.util';
+import { buildKstDateRange, formatKstDate, KST_OFFSET_MS } from './utils/kst-date.util';
+import { toCsv } from './utils/csv.util';
 
 const ACTIVITY_WINDOW_DAYS = 30;
 const LOGIN_HISTORY_LIMIT = 5;
@@ -116,12 +118,12 @@ export class AdminUsersService {
         await this.auditService.record( {
             adminId: admin.adminId,
             action: AdminAuditAction.USER_LIST_EXPORT,
-            targetScope: `회원 목록 ${ users.length }건 / 조건: ${ JSON.stringify( query ) }`.slice( 0, 300 ),
+            targetScope: describeExportScope( users.length, query ),
             request,
         } );
 
         return {
-            filename: `olla-members-${ formatDateOnly( new Date() ) }.csv`,
+            filename: `olla-members-${ formatKstDate( new Date() ) }.csv`,
             content: toCsv( [ header, ...rows ] ),
             rowCount: users.length,
             truncated: users.length >= EXPORT_ROW_LIMIT,
@@ -147,7 +149,7 @@ export class AdminUsersService {
             where.status = query.status;
         }
 
-        const createdAt = buildDateRange( query.joinedFrom, query.joinedTo );
+        const createdAt = buildKstDateRange( query.joinedFrom, query.joinedTo );
         if ( createdAt ) {
             where.createdAt = createdAt;
         }
@@ -270,7 +272,7 @@ export class AdminUsersService {
         ] );
 
         const visitedDays = new Set(
-            loginDates.map( ( row ) => formatDateOnly( row.loggedInAt ) ),
+            loginDates.map( ( row ) => formatKstDate( row.loggedInAt ) ),
         ).size;
 
         return {
@@ -546,34 +548,10 @@ function assertNotMasked( value: string | undefined, label: string ) {
     }
 }
 
-function buildDateRange( from?: string, to?: string ): Prisma.DateTimeFilter | undefined {
-    if ( !from && !to ) {
-        return undefined;
-    }
-
-    // 화면의 날짜는 KST 기준이다.
-    const filter: Prisma.DateTimeFilter = {};
-    if ( from ) {
-        filter.gte = new Date( `${ from.slice( 0, 10 ) }T00:00:00.000+09:00` );
-    }
-    if ( to ) {
-        // 종료일 당일까지 포함한다.
-        filter.lte = new Date( `${ to.slice( 0, 10 ) }T23:59:59.999+09:00` );
-    }
-
-    return filter;
-}
-
 function daysAgo( days: number ): Date {
     const date = new Date();
     date.setDate( date.getDate() - days );
     return date;
-}
-
-const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
-
-function formatDateOnly( date: Date ): string {
-    return new Date( date.getTime() + KST_OFFSET_MS ).toISOString().slice( 0, 10 );
 }
 
 /** CSV 가입·탈퇴 일시 (KST, yyyy-mm-dd hh:mm) */
@@ -585,11 +563,19 @@ function generateTempPassword(): string {
     return crypto.randomBytes( 6 ).toString( 'base64url' ).slice( 0, 10 );
 }
 
-/** Excel 호환을 위해 UTF-8 BOM 을 붙이고 쌍따옴표를 이스케이프한다. */
-function toCsv( rows: string[][] ): string {
-    const body = rows
-        .map( ( row ) => row.map( ( cell ) => `"${ String( cell ?? '' ).replace( /"/g, '""' ) }"` ).join( ',' ) )
-        .join( '\r\n' );
+/**
+ * CSV 다운로드 감사 로그의 대상 범위.
+ * 검색어에는 이메일·전화번호 같은 개인정보가 들어갈 수 있어 값은 남기지 않는다 (기획서 10.5).
+ */
+export function describeExportScope( rowCount: number, query: AdminUserListQuery ): string {
+    const { search, userIds, ...conditions } = query;
+    const scope: Record<string, unknown> = { ...conditions };
+    if ( search?.trim() ) {
+        scope.search = '(입력됨)';
+    }
+    if ( userIds?.length ) {
+        scope.selectedUsers = userIds.length;
+    }
 
-    return `﻿${ body }`;
+    return `회원 목록 ${ rowCount }건 / 조건: ${ JSON.stringify( scope ) }`.slice( 0, 300 );
 }

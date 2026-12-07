@@ -4,6 +4,7 @@ import { errorMessage, type MemberListResponse, type Query } from '../api';
 import { useAuth } from '../auth';
 import { StatusBadge } from '../components/Badges';
 import { Pagination } from '../components/Pagination';
+import { FilterSelect } from '../components/FilterSelect';
 import { useToast } from '../components/Toast';
 import {
   canOperate,
@@ -368,29 +369,5 @@ export function MembersPage() {
         />
       )}
     </div>
-  );
-}
-
-interface FilterSelectProps {
-  label: string;
-  value: string;
-  options: Array<{ value: string; label: string }>;
-  onChange: (value: string) => void;
-}
-
-function FilterSelect({ label, value, options, onChange }: FilterSelectProps) {
-  return (
-    <label className="filter-box filter-select">
-      <span className="filter-label">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="">전체</option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={16} className="filter-chevron" />
-    </label>
   );
 }

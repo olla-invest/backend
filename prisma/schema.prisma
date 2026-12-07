@@ -184,6 +184,7 @@ model User {
   loginHistories      UserLoginHistory[]
   planHistories       UserPlanHistory[]
   auditLogs           AdminAuditLog[]
+  activities          UserActivity[]
 
   @@unique([username, deletedAt], map: "uk_users_username")
   @@unique([email, deletedAt], map: "uk_users_email")
@@ -822,6 +823,10 @@ enum AdminAuditAction {
   USER_PASSWORD_RESET  // 비밀번호 재설정 발송
   USER_PROFILE_UPDATE  // 회원정보 수정
   DASHBOARD_EXPORT     // 서비스 현황 CSV 다운로드
+  ADMIN_CREATE // 관리자 계정 생성
+  ADMIN_UPDATE // 관리자 이름·역할·사용 여부 변경
+  ADMIN_PASSWORD_RESET // 다른 관리자의 비밀번호 재설정
+  ADMIN_PASSWORD_CHANGE // 본인 비밀번호 변경
 
   @@map("admin_audit_action_enum")
 }
@@ -835,12 +840,15 @@ model Admin {
   role        AdminRole @default(VIEWER)
   isActive    Boolean   @default(true) @map("is_active")
   lastLoginAt DateTime? @map("last_login_at")
+  // 이 시각 이전에 발급된 관리자 토큰은 거부한다 (비밀번호 변경·재설정 시 기존 세션 만료)
+  passwordChangedAt DateTime? @map("password_changed_at")
   createdAt   DateTime  @default(now()) @map("created_at")
   updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
   deletedAt   DateTime? @map("deleted_at")
 
   // Relations
-  auditLogs     AdminAuditLog[]
+  auditLogs         AdminAuditLog[]   @relation("AdminAuditActor")
+  targetedAuditLogs AdminAuditLog[]   @relation("AdminAuditTarget")
   planHistories UserPlanHistory[]
 
   @@unique([loginId, deletedAt], map: "uk_admins_login_id")
@@ -893,6 +901,7 @@ model AdminAuditLog {
   adminId      String           @map("admin_id") @db.Uuid
   action       AdminAuditAction
   targetUserId String?          @map("target_user_id") @db.Uuid
+  targetAdminId String?          @map("target_admin_id") @db.Uuid // 관리자 계정 관리 대상
   targetScope  String?          @map("target_scope") @db.VarChar(300) // CSV 등 범위형 대상
   beforeValue  Json?            @map("before_value") @db.JsonB
   afterValue   Json?            @map("after_value") @db.JsonB
@@ -904,11 +913,37 @@ model AdminAuditLog {
   createdAt    DateTime         @default(now()) @map("created_at")
 
   // Relations
-  admin      Admin @relation(fields: [adminId], references: [adminId])
+  admin       Admin  @relation("AdminAuditActor", fields: [adminId], references: [adminId])
   targetUser User? @relation(fields: [targetUserId], references: [userId])
+  targetAdmin Admin? @relation("AdminAuditTarget", fields: [targetAdminId], references: [adminId])
 
+  @@index([createdAt(sort: Desc)], map: "idx_audit_created_at")
   @@index([targetUserId, createdAt(sort: Desc)], map: "idx_audit_target_user")
+  @@index([targetAdminId, createdAt(sort: Desc)], map: "idx_audit_target_admin")
   @@index([adminId, createdAt(sort: Desc)], map: "idx_audit_admin")
   @@index([action], map: "idx_audit_action")
   @@map("admin_audit_logs")
+}
+
+// 27. 회원 행동 이벤트 (백오피스 서비스 현황 - 핵심 기능 도달·탐색 깊이·재방문)
+// 프론트가 POST /activities 로 보낸다. 로그인 회원만 받는다(익명 방문은 GA4 가 맡는다).
+model UserActivity {
+  activityId  BigInt   @id @default(autoincrement()) @map("activity_id")
+  userId      String   @map("user_id") @db.Uuid
+  sessionId   String   @map("session_id") @db.VarChar(64)
+  eventName   String   @map("event_name") @db.VarChar(30) // screen_view / filter_apply / search / view_switch
+  screen      String?  @db.VarChar(40) // live_chart / market_view / issue_theme / my_watch / stock_detail / theme_detail
+  viewType    String?  @map("view_type") @db.VarChar(20) // view_switch: heatmap / ranking / list
+  searchQuery String?  @map("search_query") @db.VarChar(100)
+  resultCount Int?     @map("result_count")
+  occurredAt  DateTime @map("occurred_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [userId])
+
+  @@index([occurredAt], map: "idx_user_activity_occurred")
+  @@index([userId, occurredAt], map: "idx_user_activity_user")
+  @@index([eventName, occurredAt], map: "idx_user_activity_event")
+  @@map("user_activities")
 }
