@@ -550,6 +550,7 @@ exports.Prisma.AdminScalarFieldEnum = {
   role: 'role',
   isActive: 'isActive',
   lastLoginAt: 'lastLoginAt',
+  passwordChangedAt: 'passwordChangedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -584,6 +585,7 @@ exports.Prisma.AdminAuditLogScalarFieldEnum = {
   adminId: 'adminId',
   action: 'action',
   targetUserId: 'targetUserId',
+  targetAdminId: 'targetAdminId',
   targetScope: 'targetScope',
   beforeValue: 'beforeValue',
   afterValue: 'afterValue',
@@ -592,6 +594,19 @@ exports.Prisma.AdminAuditLogScalarFieldEnum = {
   failureCode: 'failureCode',
   ipAddress: 'ipAddress',
   userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.UserActivityScalarFieldEnum = {
+  activityId: 'activityId',
+  userId: 'userId',
+  sessionId: 'sessionId',
+  eventName: 'eventName',
+  screen: 'screen',
+  viewType: 'viewType',
+  searchQuery: 'searchQuery',
+  resultCount: 'resultCount',
+  occurredAt: 'occurredAt',
   createdAt: 'createdAt'
 };
 
@@ -703,7 +718,11 @@ exports.AdminAuditAction = exports.$Enums.AdminAuditAction = {
   USER_STATUS_CHANGE: 'USER_STATUS_CHANGE',
   USER_PASSWORD_RESET: 'USER_PASSWORD_RESET',
   USER_PROFILE_UPDATE: 'USER_PROFILE_UPDATE',
-  DASHBOARD_EXPORT: 'DASHBOARD_EXPORT'
+  DASHBOARD_EXPORT: 'DASHBOARD_EXPORT',
+  ADMIN_CREATE: 'ADMIN_CREATE',
+  ADMIN_UPDATE: 'ADMIN_UPDATE',
+  ADMIN_PASSWORD_RESET: 'ADMIN_PASSWORD_RESET',
+  ADMIN_PASSWORD_CHANGE: 'ADMIN_PASSWORD_CHANGE'
 };
 
 exports.Prisma.ModelName = {
@@ -740,7 +759,8 @@ exports.Prisma.ModelName = {
   Admin: 'Admin',
   UserLoginHistory: 'UserLoginHistory',
   UserPlanHistory: 'UserPlanHistory',
-  AdminAuditLog: 'AdminAuditLog'
+  AdminAuditLog: 'AdminAuditLog',
+  UserActivity: 'UserActivity'
 };
 
 /**

@@ -9,6 +9,7 @@ export interface AdminJwtPayload {
     sub: string; // admin ID (UUID)
     loginId: string;
     role: string;
+    iat?: number; // 발급 시각 (초)
 }
 
 export const ADMIN_JWT_STRATEGY = 'admin-jwt';
@@ -37,6 +38,9 @@ export class AdminJwtStrategy extends PassportStrategy( Strategy, ADMIN_JWT_STRA
         if ( !admin.isActive ) {
             throw new UnauthorizedException( '비활성화된 관리자 계정입니다.' );
         }
+        if ( isIssuedBeforePasswordChange( payload.iat, admin.passwordChangedAt ) ) {
+            throw new UnauthorizedException( '비밀번호가 변경되어 다시 로그인해야 합니다.' );
+        }
 
         return {
             adminId: admin.adminId,
@@ -45,6 +49,18 @@ export class AdminJwtStrategy extends PassportStrategy( Strategy, ADMIN_JWT_STRA
             role: admin.role,
         };
     }
+}
+
+/**
+ * 비밀번호를 바꾸기 전에 발급된 토큰인지 판단한다.
+ * iat 는 초 단위라 같은 초에 발급된 토큰은 허용한다 (변경 직후 재로그인이 거부되지 않도록).
+ */
+export function isIssuedBeforePasswordChange( issuedAtSeconds: number | undefined, passwordChangedAt: Date | null ): boolean {
+    if ( !passwordChangedAt || issuedAtSeconds === undefined ) {
+        return false;
+    }
+
+    return issuedAtSeconds < Math.floor( passwordChangedAt.getTime() / 1000 );
 }
 
 /** 회원용 JWT 와 관리자용 JWT 를 서로 통용되지 않도록 분리한다. */

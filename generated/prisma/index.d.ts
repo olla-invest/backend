@@ -183,6 +183,11 @@ export type UserPlanHistory = $Result.DefaultSelection<Prisma.$UserPlanHistoryPa
  * 
  */
 export type AdminAuditLog = $Result.DefaultSelection<Prisma.$AdminAuditLogPayload>
+/**
+ * Model UserActivity
+ * 
+ */
+export type UserActivity = $Result.DefaultSelection<Prisma.$UserActivityPayload>
 
 /**
  * Enums
@@ -300,7 +305,11 @@ export const AdminAuditAction: {
   USER_STATUS_CHANGE: 'USER_STATUS_CHANGE',
   USER_PASSWORD_RESET: 'USER_PASSWORD_RESET',
   USER_PROFILE_UPDATE: 'USER_PROFILE_UPDATE',
-  DASHBOARD_EXPORT: 'DASHBOARD_EXPORT'
+  DASHBOARD_EXPORT: 'DASHBOARD_EXPORT',
+  ADMIN_CREATE: 'ADMIN_CREATE',
+  ADMIN_UPDATE: 'ADMIN_UPDATE',
+  ADMIN_PASSWORD_RESET: 'ADMIN_PASSWORD_RESET',
+  ADMIN_PASSWORD_CHANGE: 'ADMIN_PASSWORD_CHANGE'
 };
 
 export type AdminAuditAction = (typeof AdminAuditAction)[keyof typeof AdminAuditAction]
@@ -811,6 +820,16 @@ export class PrismaClient<
     * ```
     */
   get adminAuditLog(): Prisma.AdminAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.userActivity`: Exposes CRUD operations for the **UserActivity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserActivities
+    * const userActivities = await prisma.userActivity.findMany()
+    * ```
+    */
+  get userActivity(): Prisma.UserActivityDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1278,7 +1297,8 @@ export namespace Prisma {
     Admin: 'Admin',
     UserLoginHistory: 'UserLoginHistory',
     UserPlanHistory: 'UserPlanHistory',
-    AdminAuditLog: 'AdminAuditLog'
+    AdminAuditLog: 'AdminAuditLog',
+    UserActivity: 'UserActivity'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1294,7 +1314,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "theme" | "themeGroupTheme" | "stockTheme" | "user" | "company" | "userWatchlist" | "userWatchlistTheme" | "tag" | "watchlistTag" | "rsFilterPreset" | "rsFilterPeriod" | "searchFilterPreset" | "stockPriceHistory" | "marketIndexHistory" | "marketViewDailySnapshot" | "marketViewDistributionDay" | "marketViewIndexChartPoint" | "kiwoomApiCallLog" | "batchJobHistory" | "kiwoomToken" | "stockCandle" | "themeDailySnapshot" | "themeAiSummary" | "stockTradingValueSnapshot" | "stockDailyMetrics" | "stockCurrentRankSnapshot" | "cronRunLog" | "userSubscription" | "paymentCard" | "payment" | "admin" | "userLoginHistory" | "userPlanHistory" | "adminAuditLog"
+      modelProps: "theme" | "themeGroupTheme" | "stockTheme" | "user" | "company" | "userWatchlist" | "userWatchlistTheme" | "tag" | "watchlistTag" | "rsFilterPreset" | "rsFilterPeriod" | "searchFilterPreset" | "stockPriceHistory" | "marketIndexHistory" | "marketViewDailySnapshot" | "marketViewDistributionDay" | "marketViewIndexChartPoint" | "kiwoomApiCallLog" | "batchJobHistory" | "kiwoomToken" | "stockCandle" | "themeDailySnapshot" | "themeAiSummary" | "stockTradingValueSnapshot" | "stockDailyMetrics" | "stockCurrentRankSnapshot" | "cronRunLog" | "userSubscription" | "paymentCard" | "payment" | "admin" | "userLoginHistory" | "userPlanHistory" | "adminAuditLog" | "userActivity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3814,6 +3834,80 @@ export namespace Prisma {
           }
         }
       }
+      UserActivity: {
+        payload: Prisma.$UserActivityPayload<ExtArgs>
+        fields: Prisma.UserActivityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserActivityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserActivityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>
+          }
+          findFirst: {
+            args: Prisma.UserActivityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserActivityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>
+          }
+          findMany: {
+            args: Prisma.UserActivityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>[]
+          }
+          create: {
+            args: Prisma.UserActivityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>
+          }
+          createMany: {
+            args: Prisma.UserActivityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserActivityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>[]
+          }
+          delete: {
+            args: Prisma.UserActivityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>
+          }
+          update: {
+            args: Prisma.UserActivityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserActivityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserActivityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UserActivityUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>[]
+          }
+          upsert: {
+            args: Prisma.UserActivityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserActivityPayload>
+          }
+          aggregate: {
+            args: Prisma.UserActivityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserActivity>
+          }
+          groupBy: {
+            args: Prisma.UserActivityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserActivityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserActivityCountArgs<ExtArgs>
+            result: $Utils.Optional<UserActivityCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3956,6 +4050,7 @@ export namespace Prisma {
     userLoginHistory?: UserLoginHistoryOmit
     userPlanHistory?: UserPlanHistoryOmit
     adminAuditLog?: AdminAuditLogOmit
+    userActivity?: UserActivityOmit
   }
 
   /* Types for Logging */
@@ -4131,6 +4226,7 @@ export namespace Prisma {
     loginHistories: number
     planHistories: number
     auditLogs: number
+    activities: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4144,6 +4240,7 @@ export namespace Prisma {
     loginHistories?: boolean | UserCountOutputTypeCountLoginHistoriesArgs
     planHistories?: boolean | UserCountOutputTypeCountPlanHistoriesArgs
     auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+    activities?: boolean | UserCountOutputTypeCountActivitiesArgs
   }
 
   // Custom InputTypes
@@ -4225,6 +4322,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AdminAuditLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserActivityWhereInput
   }
 
 
@@ -4398,11 +4502,13 @@ export namespace Prisma {
 
   export type AdminCountOutputType = {
     auditLogs: number
+    targetedAuditLogs: number
     planHistories: number
   }
 
   export type AdminCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     auditLogs?: boolean | AdminCountOutputTypeCountAuditLogsArgs
+    targetedAuditLogs?: boolean | AdminCountOutputTypeCountTargetedAuditLogsArgs
     planHistories?: boolean | AdminCountOutputTypeCountPlanHistoriesArgs
   }
 
@@ -4421,6 +4527,13 @@ export namespace Prisma {
    * AdminCountOutputType without action
    */
   export type AdminCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminAuditLogWhereInput
+  }
+
+  /**
+   * AdminCountOutputType without action
+   */
+  export type AdminCountOutputTypeCountTargetedAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AdminAuditLogWhereInput
   }
 
@@ -8211,6 +8324,7 @@ export namespace Prisma {
     loginHistories?: boolean | User$loginHistoriesArgs<ExtArgs>
     planHistories?: boolean | User$planHistoriesArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
+    activities?: boolean | User$activitiesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -8281,6 +8395,7 @@ export namespace Prisma {
     loginHistories?: boolean | User$loginHistoriesArgs<ExtArgs>
     planHistories?: boolean | User$planHistoriesArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
+    activities?: boolean | User$activitiesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8300,6 +8415,7 @@ export namespace Prisma {
       loginHistories: Prisma.$UserLoginHistoryPayload<ExtArgs>[]
       planHistories: Prisma.$UserPlanHistoryPayload<ExtArgs>[]
       auditLogs: Prisma.$AdminAuditLogPayload<ExtArgs>[]
+      activities: Prisma.$UserActivityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       userId: string
@@ -8722,6 +8838,7 @@ export namespace Prisma {
     loginHistories<T extends User$loginHistoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$loginHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserLoginHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     planHistories<T extends User$planHistoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$planHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPlanHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    activities<T extends User$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, User$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9410,6 +9527,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.activities
+   */
+  export type User$activitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    where?: UserActivityWhereInput
+    orderBy?: UserActivityOrderByWithRelationInput | UserActivityOrderByWithRelationInput[]
+    cursor?: UserActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserActivityScalarFieldEnum | UserActivityScalarFieldEnum[]
   }
 
   /**
@@ -39617,6 +39758,7 @@ export namespace Prisma {
     role: $Enums.AdminRole | null
     isActive: boolean | null
     lastLoginAt: Date | null
+    passwordChangedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -39630,6 +39772,7 @@ export namespace Prisma {
     role: $Enums.AdminRole | null
     isActive: boolean | null
     lastLoginAt: Date | null
+    passwordChangedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -39643,6 +39786,7 @@ export namespace Prisma {
     role: number
     isActive: number
     lastLoginAt: number
+    passwordChangedAt: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -39658,6 +39802,7 @@ export namespace Prisma {
     role?: true
     isActive?: true
     lastLoginAt?: true
+    passwordChangedAt?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -39671,6 +39816,7 @@ export namespace Prisma {
     role?: true
     isActive?: true
     lastLoginAt?: true
+    passwordChangedAt?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -39684,6 +39830,7 @@ export namespace Prisma {
     role?: true
     isActive?: true
     lastLoginAt?: true
+    passwordChangedAt?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -39770,6 +39917,7 @@ export namespace Prisma {
     role: $Enums.AdminRole
     isActive: boolean
     lastLoginAt: Date | null
+    passwordChangedAt: Date | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -39800,10 +39948,12 @@ export namespace Prisma {
     role?: boolean
     isActive?: boolean
     lastLoginAt?: boolean
+    passwordChangedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     auditLogs?: boolean | Admin$auditLogsArgs<ExtArgs>
+    targetedAuditLogs?: boolean | Admin$targetedAuditLogsArgs<ExtArgs>
     planHistories?: boolean | Admin$planHistoriesArgs<ExtArgs>
     _count?: boolean | AdminCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["admin"]>
@@ -39816,6 +39966,7 @@ export namespace Prisma {
     role?: boolean
     isActive?: boolean
     lastLoginAt?: boolean
+    passwordChangedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -39829,6 +39980,7 @@ export namespace Prisma {
     role?: boolean
     isActive?: boolean
     lastLoginAt?: boolean
+    passwordChangedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -39842,14 +39994,16 @@ export namespace Prisma {
     role?: boolean
     isActive?: boolean
     lastLoginAt?: boolean
+    passwordChangedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"adminId" | "loginId" | "password" | "name" | "role" | "isActive" | "lastLoginAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["admin"]>
+  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"adminId" | "loginId" | "password" | "name" | "role" | "isActive" | "lastLoginAt" | "passwordChangedAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["admin"]>
   export type AdminInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     auditLogs?: boolean | Admin$auditLogsArgs<ExtArgs>
+    targetedAuditLogs?: boolean | Admin$targetedAuditLogsArgs<ExtArgs>
     planHistories?: boolean | Admin$planHistoriesArgs<ExtArgs>
     _count?: boolean | AdminCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -39860,6 +40014,7 @@ export namespace Prisma {
     name: "Admin"
     objects: {
       auditLogs: Prisma.$AdminAuditLogPayload<ExtArgs>[]
+      targetedAuditLogs: Prisma.$AdminAuditLogPayload<ExtArgs>[]
       planHistories: Prisma.$UserPlanHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -39870,6 +40025,7 @@ export namespace Prisma {
       role: $Enums.AdminRole
       isActive: boolean
       lastLoginAt: Date | null
+      passwordChangedAt: Date | null
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -40268,6 +40424,7 @@ export namespace Prisma {
   export interface Prisma__AdminClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     auditLogs<T extends Admin$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Admin$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    targetedAuditLogs<T extends Admin$targetedAuditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Admin$targetedAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     planHistories<T extends Admin$planHistoriesArgs<ExtArgs> = {}>(args?: Subset<T, Admin$planHistoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPlanHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -40305,6 +40462,7 @@ export namespace Prisma {
     readonly role: FieldRef<"Admin", 'AdminRole'>
     readonly isActive: FieldRef<"Admin", 'Boolean'>
     readonly lastLoginAt: FieldRef<"Admin", 'DateTime'>
+    readonly passwordChangedAt: FieldRef<"Admin", 'DateTime'>
     readonly createdAt: FieldRef<"Admin", 'DateTime'>
     readonly updatedAt: FieldRef<"Admin", 'DateTime'>
     readonly deletedAt: FieldRef<"Admin", 'DateTime'>
@@ -40699,6 +40857,30 @@ export namespace Prisma {
    * Admin.auditLogs
    */
   export type Admin$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AdminAuditLog
+     */
+    select?: AdminAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AdminAuditLog
+     */
+    omit?: AdminAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminAuditLogInclude<ExtArgs> | null
+    where?: AdminAuditLogWhereInput
+    orderBy?: AdminAuditLogOrderByWithRelationInput | AdminAuditLogOrderByWithRelationInput[]
+    cursor?: AdminAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AdminAuditLogScalarFieldEnum | AdminAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * Admin.targetedAuditLogs
+   */
+  export type Admin$targetedAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the AdminAuditLog
      */
@@ -43024,6 +43206,7 @@ export namespace Prisma {
     adminId: string | null
     action: $Enums.AdminAuditAction | null
     targetUserId: string | null
+    targetAdminId: string | null
     targetScope: string | null
     reason: string | null
     success: boolean | null
@@ -43038,6 +43221,7 @@ export namespace Prisma {
     adminId: string | null
     action: $Enums.AdminAuditAction | null
     targetUserId: string | null
+    targetAdminId: string | null
     targetScope: string | null
     reason: string | null
     success: boolean | null
@@ -43052,6 +43236,7 @@ export namespace Prisma {
     adminId: number
     action: number
     targetUserId: number
+    targetAdminId: number
     targetScope: number
     beforeValue: number
     afterValue: number
@@ -43070,6 +43255,7 @@ export namespace Prisma {
     adminId?: true
     action?: true
     targetUserId?: true
+    targetAdminId?: true
     targetScope?: true
     reason?: true
     success?: true
@@ -43084,6 +43270,7 @@ export namespace Prisma {
     adminId?: true
     action?: true
     targetUserId?: true
+    targetAdminId?: true
     targetScope?: true
     reason?: true
     success?: true
@@ -43098,6 +43285,7 @@ export namespace Prisma {
     adminId?: true
     action?: true
     targetUserId?: true
+    targetAdminId?: true
     targetScope?: true
     beforeValue?: true
     afterValue?: true
@@ -43187,6 +43375,7 @@ export namespace Prisma {
     adminId: string
     action: $Enums.AdminAuditAction
     targetUserId: string | null
+    targetAdminId: string | null
     targetScope: string | null
     beforeValue: JsonValue | null
     afterValue: JsonValue | null
@@ -43220,6 +43409,7 @@ export namespace Prisma {
     adminId?: boolean
     action?: boolean
     targetUserId?: boolean
+    targetAdminId?: boolean
     targetScope?: boolean
     beforeValue?: boolean
     afterValue?: boolean
@@ -43231,6 +43421,7 @@ export namespace Prisma {
     createdAt?: boolean
     admin?: boolean | AdminDefaultArgs<ExtArgs>
     targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+    targetAdmin?: boolean | AdminAuditLog$targetAdminArgs<ExtArgs>
   }, ExtArgs["result"]["adminAuditLog"]>
 
   export type AdminAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -43238,6 +43429,7 @@ export namespace Prisma {
     adminId?: boolean
     action?: boolean
     targetUserId?: boolean
+    targetAdminId?: boolean
     targetScope?: boolean
     beforeValue?: boolean
     afterValue?: boolean
@@ -43249,6 +43441,7 @@ export namespace Prisma {
     createdAt?: boolean
     admin?: boolean | AdminDefaultArgs<ExtArgs>
     targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+    targetAdmin?: boolean | AdminAuditLog$targetAdminArgs<ExtArgs>
   }, ExtArgs["result"]["adminAuditLog"]>
 
   export type AdminAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -43256,6 +43449,7 @@ export namespace Prisma {
     adminId?: boolean
     action?: boolean
     targetUserId?: boolean
+    targetAdminId?: boolean
     targetScope?: boolean
     beforeValue?: boolean
     afterValue?: boolean
@@ -43267,6 +43461,7 @@ export namespace Prisma {
     createdAt?: boolean
     admin?: boolean | AdminDefaultArgs<ExtArgs>
     targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+    targetAdmin?: boolean | AdminAuditLog$targetAdminArgs<ExtArgs>
   }, ExtArgs["result"]["adminAuditLog"]>
 
   export type AdminAuditLogSelectScalar = {
@@ -43274,6 +43469,7 @@ export namespace Prisma {
     adminId?: boolean
     action?: boolean
     targetUserId?: boolean
+    targetAdminId?: boolean
     targetScope?: boolean
     beforeValue?: boolean
     afterValue?: boolean
@@ -43285,18 +43481,21 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type AdminAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"logId" | "adminId" | "action" | "targetUserId" | "targetScope" | "beforeValue" | "afterValue" | "reason" | "success" | "failureCode" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["adminAuditLog"]>
+  export type AdminAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"logId" | "adminId" | "action" | "targetUserId" | "targetAdminId" | "targetScope" | "beforeValue" | "afterValue" | "reason" | "success" | "failureCode" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["adminAuditLog"]>
   export type AdminAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     admin?: boolean | AdminDefaultArgs<ExtArgs>
     targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+    targetAdmin?: boolean | AdminAuditLog$targetAdminArgs<ExtArgs>
   }
   export type AdminAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     admin?: boolean | AdminDefaultArgs<ExtArgs>
     targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+    targetAdmin?: boolean | AdminAuditLog$targetAdminArgs<ExtArgs>
   }
   export type AdminAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     admin?: boolean | AdminDefaultArgs<ExtArgs>
     targetUser?: boolean | AdminAuditLog$targetUserArgs<ExtArgs>
+    targetAdmin?: boolean | AdminAuditLog$targetAdminArgs<ExtArgs>
   }
 
   export type $AdminAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -43304,12 +43503,14 @@ export namespace Prisma {
     objects: {
       admin: Prisma.$AdminPayload<ExtArgs>
       targetUser: Prisma.$UserPayload<ExtArgs> | null
+      targetAdmin: Prisma.$AdminPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       logId: string
       adminId: string
       action: $Enums.AdminAuditAction
       targetUserId: string | null
+      targetAdminId: string | null
       targetScope: string | null
       beforeValue: Prisma.JsonValue | null
       afterValue: Prisma.JsonValue | null
@@ -43715,6 +43916,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     admin<T extends AdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AdminDefaultArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     targetUser<T extends AdminAuditLog$targetUserArgs<ExtArgs> = {}>(args?: Subset<T, AdminAuditLog$targetUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    targetAdmin<T extends AdminAuditLog$targetAdminArgs<ExtArgs> = {}>(args?: Subset<T, AdminAuditLog$targetAdminArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -43748,6 +43950,7 @@ export namespace Prisma {
     readonly adminId: FieldRef<"AdminAuditLog", 'String'>
     readonly action: FieldRef<"AdminAuditLog", 'AdminAuditAction'>
     readonly targetUserId: FieldRef<"AdminAuditLog", 'String'>
+    readonly targetAdminId: FieldRef<"AdminAuditLog", 'String'>
     readonly targetScope: FieldRef<"AdminAuditLog", 'String'>
     readonly beforeValue: FieldRef<"AdminAuditLog", 'Json'>
     readonly afterValue: FieldRef<"AdminAuditLog", 'Json'>
@@ -44172,6 +44375,25 @@ export namespace Prisma {
   }
 
   /**
+   * AdminAuditLog.targetAdmin
+   */
+  export type AdminAuditLog$targetAdminArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    where?: AdminWhereInput
+  }
+
+  /**
    * AdminAuditLog without action
    */
   export type AdminAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -44187,6 +44409,1167 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AdminAuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserActivity
+   */
+
+  export type AggregateUserActivity = {
+    _count: UserActivityCountAggregateOutputType | null
+    _avg: UserActivityAvgAggregateOutputType | null
+    _sum: UserActivitySumAggregateOutputType | null
+    _min: UserActivityMinAggregateOutputType | null
+    _max: UserActivityMaxAggregateOutputType | null
+  }
+
+  export type UserActivityAvgAggregateOutputType = {
+    activityId: number | null
+    resultCount: number | null
+  }
+
+  export type UserActivitySumAggregateOutputType = {
+    activityId: bigint | null
+    resultCount: number | null
+  }
+
+  export type UserActivityMinAggregateOutputType = {
+    activityId: bigint | null
+    userId: string | null
+    sessionId: string | null
+    eventName: string | null
+    screen: string | null
+    viewType: string | null
+    searchQuery: string | null
+    resultCount: number | null
+    occurredAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type UserActivityMaxAggregateOutputType = {
+    activityId: bigint | null
+    userId: string | null
+    sessionId: string | null
+    eventName: string | null
+    screen: string | null
+    viewType: string | null
+    searchQuery: string | null
+    resultCount: number | null
+    occurredAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type UserActivityCountAggregateOutputType = {
+    activityId: number
+    userId: number
+    sessionId: number
+    eventName: number
+    screen: number
+    viewType: number
+    searchQuery: number
+    resultCount: number
+    occurredAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type UserActivityAvgAggregateInputType = {
+    activityId?: true
+    resultCount?: true
+  }
+
+  export type UserActivitySumAggregateInputType = {
+    activityId?: true
+    resultCount?: true
+  }
+
+  export type UserActivityMinAggregateInputType = {
+    activityId?: true
+    userId?: true
+    sessionId?: true
+    eventName?: true
+    screen?: true
+    viewType?: true
+    searchQuery?: true
+    resultCount?: true
+    occurredAt?: true
+    createdAt?: true
+  }
+
+  export type UserActivityMaxAggregateInputType = {
+    activityId?: true
+    userId?: true
+    sessionId?: true
+    eventName?: true
+    screen?: true
+    viewType?: true
+    searchQuery?: true
+    resultCount?: true
+    occurredAt?: true
+    createdAt?: true
+  }
+
+  export type UserActivityCountAggregateInputType = {
+    activityId?: true
+    userId?: true
+    sessionId?: true
+    eventName?: true
+    screen?: true
+    viewType?: true
+    searchQuery?: true
+    resultCount?: true
+    occurredAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type UserActivityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserActivity to aggregate.
+     */
+    where?: UserActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserActivities to fetch.
+     */
+    orderBy?: UserActivityOrderByWithRelationInput | UserActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserActivities
+    **/
+    _count?: true | UserActivityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UserActivityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserActivitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserActivityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserActivityMaxAggregateInputType
+  }
+
+  export type GetUserActivityAggregateType<T extends UserActivityAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserActivity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserActivity[P]>
+      : GetScalarType<T[P], AggregateUserActivity[P]>
+  }
+
+
+
+
+  export type UserActivityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserActivityWhereInput
+    orderBy?: UserActivityOrderByWithAggregationInput | UserActivityOrderByWithAggregationInput[]
+    by: UserActivityScalarFieldEnum[] | UserActivityScalarFieldEnum
+    having?: UserActivityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserActivityCountAggregateInputType | true
+    _avg?: UserActivityAvgAggregateInputType
+    _sum?: UserActivitySumAggregateInputType
+    _min?: UserActivityMinAggregateInputType
+    _max?: UserActivityMaxAggregateInputType
+  }
+
+  export type UserActivityGroupByOutputType = {
+    activityId: bigint
+    userId: string
+    sessionId: string
+    eventName: string
+    screen: string | null
+    viewType: string | null
+    searchQuery: string | null
+    resultCount: number | null
+    occurredAt: Date
+    createdAt: Date
+    _count: UserActivityCountAggregateOutputType | null
+    _avg: UserActivityAvgAggregateOutputType | null
+    _sum: UserActivitySumAggregateOutputType | null
+    _min: UserActivityMinAggregateOutputType | null
+    _max: UserActivityMaxAggregateOutputType | null
+  }
+
+  type GetUserActivityGroupByPayload<T extends UserActivityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserActivityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserActivityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserActivityGroupByOutputType[P]>
+            : GetScalarType<T[P], UserActivityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    activityId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    eventName?: boolean
+    screen?: boolean
+    viewType?: boolean
+    searchQuery?: boolean
+    resultCount?: boolean
+    occurredAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userActivity"]>
+
+  export type UserActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    activityId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    eventName?: boolean
+    screen?: boolean
+    viewType?: boolean
+    searchQuery?: boolean
+    resultCount?: boolean
+    occurredAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userActivity"]>
+
+  export type UserActivitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    activityId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    eventName?: boolean
+    screen?: boolean
+    viewType?: boolean
+    searchQuery?: boolean
+    resultCount?: boolean
+    occurredAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userActivity"]>
+
+  export type UserActivitySelectScalar = {
+    activityId?: boolean
+    userId?: boolean
+    sessionId?: boolean
+    eventName?: boolean
+    screen?: boolean
+    viewType?: boolean
+    searchQuery?: boolean
+    resultCount?: boolean
+    occurredAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type UserActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"activityId" | "userId" | "sessionId" | "eventName" | "screen" | "viewType" | "searchQuery" | "resultCount" | "occurredAt" | "createdAt", ExtArgs["result"]["userActivity"]>
+  export type UserActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserActivityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $UserActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserActivity"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      activityId: bigint
+      userId: string
+      sessionId: string
+      eventName: string
+      screen: string | null
+      viewType: string | null
+      searchQuery: string | null
+      resultCount: number | null
+      occurredAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["userActivity"]>
+    composites: {}
+  }
+
+  type UserActivityGetPayload<S extends boolean | null | undefined | UserActivityDefaultArgs> = $Result.GetResult<Prisma.$UserActivityPayload, S>
+
+  type UserActivityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UserActivityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UserActivityCountAggregateInputType | true
+    }
+
+  export interface UserActivityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserActivity'], meta: { name: 'UserActivity' } }
+    /**
+     * Find zero or one UserActivity that matches the filter.
+     * @param {UserActivityFindUniqueArgs} args - Arguments to find a UserActivity
+     * @example
+     * // Get one UserActivity
+     * const userActivity = await prisma.userActivity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserActivityFindUniqueArgs>(args: SelectSubset<T, UserActivityFindUniqueArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one UserActivity that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UserActivityFindUniqueOrThrowArgs} args - Arguments to find a UserActivity
+     * @example
+     * // Get one UserActivity
+     * const userActivity = await prisma.userActivity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserActivityFindUniqueOrThrowArgs>(args: SelectSubset<T, UserActivityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserActivity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityFindFirstArgs} args - Arguments to find a UserActivity
+     * @example
+     * // Get one UserActivity
+     * const userActivity = await prisma.userActivity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserActivityFindFirstArgs>(args?: SelectSubset<T, UserActivityFindFirstArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first UserActivity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityFindFirstOrThrowArgs} args - Arguments to find a UserActivity
+     * @example
+     * // Get one UserActivity
+     * const userActivity = await prisma.userActivity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserActivityFindFirstOrThrowArgs>(args?: SelectSubset<T, UserActivityFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more UserActivities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserActivities
+     * const userActivities = await prisma.userActivity.findMany()
+     * 
+     * // Get first 10 UserActivities
+     * const userActivities = await prisma.userActivity.findMany({ take: 10 })
+     * 
+     * // Only select the `activityId`
+     * const userActivityWithActivityIdOnly = await prisma.userActivity.findMany({ select: { activityId: true } })
+     * 
+     */
+    findMany<T extends UserActivityFindManyArgs>(args?: SelectSubset<T, UserActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a UserActivity.
+     * @param {UserActivityCreateArgs} args - Arguments to create a UserActivity.
+     * @example
+     * // Create one UserActivity
+     * const UserActivity = await prisma.userActivity.create({
+     *   data: {
+     *     // ... data to create a UserActivity
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserActivityCreateArgs>(args: SelectSubset<T, UserActivityCreateArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many UserActivities.
+     * @param {UserActivityCreateManyArgs} args - Arguments to create many UserActivities.
+     * @example
+     * // Create many UserActivities
+     * const userActivity = await prisma.userActivity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserActivityCreateManyArgs>(args?: SelectSubset<T, UserActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserActivities and returns the data saved in the database.
+     * @param {UserActivityCreateManyAndReturnArgs} args - Arguments to create many UserActivities.
+     * @example
+     * // Create many UserActivities
+     * const userActivity = await prisma.userActivity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserActivities and only return the `activityId`
+     * const userActivityWithActivityIdOnly = await prisma.userActivity.createManyAndReturn({
+     *   select: { activityId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, UserActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a UserActivity.
+     * @param {UserActivityDeleteArgs} args - Arguments to delete one UserActivity.
+     * @example
+     * // Delete one UserActivity
+     * const UserActivity = await prisma.userActivity.delete({
+     *   where: {
+     *     // ... filter to delete one UserActivity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserActivityDeleteArgs>(args: SelectSubset<T, UserActivityDeleteArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one UserActivity.
+     * @param {UserActivityUpdateArgs} args - Arguments to update one UserActivity.
+     * @example
+     * // Update one UserActivity
+     * const userActivity = await prisma.userActivity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserActivityUpdateArgs>(args: SelectSubset<T, UserActivityUpdateArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more UserActivities.
+     * @param {UserActivityDeleteManyArgs} args - Arguments to filter UserActivities to delete.
+     * @example
+     * // Delete a few UserActivities
+     * const { count } = await prisma.userActivity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserActivityDeleteManyArgs>(args?: SelectSubset<T, UserActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserActivities
+     * const userActivity = await prisma.userActivity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserActivityUpdateManyArgs>(args: SelectSubset<T, UserActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserActivities and returns the data updated in the database.
+     * @param {UserActivityUpdateManyAndReturnArgs} args - Arguments to update many UserActivities.
+     * @example
+     * // Update many UserActivities
+     * const userActivity = await prisma.userActivity.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more UserActivities and only return the `activityId`
+     * const userActivityWithActivityIdOnly = await prisma.userActivity.updateManyAndReturn({
+     *   select: { activityId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UserActivityUpdateManyAndReturnArgs>(args: SelectSubset<T, UserActivityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one UserActivity.
+     * @param {UserActivityUpsertArgs} args - Arguments to update or create a UserActivity.
+     * @example
+     * // Update or create a UserActivity
+     * const userActivity = await prisma.userActivity.upsert({
+     *   create: {
+     *     // ... data to create a UserActivity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserActivity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserActivityUpsertArgs>(args: SelectSubset<T, UserActivityUpsertArgs<ExtArgs>>): Prisma__UserActivityClient<$Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of UserActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityCountArgs} args - Arguments to filter UserActivities to count.
+     * @example
+     * // Count the number of UserActivities
+     * const count = await prisma.userActivity.count({
+     *   where: {
+     *     // ... the filter for the UserActivities we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserActivityCountArgs>(
+      args?: Subset<T, UserActivityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserActivityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserActivityAggregateArgs>(args: Subset<T, UserActivityAggregateArgs>): Prisma.PrismaPromise<GetUserActivityAggregateType<T>>
+
+    /**
+     * Group by UserActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserActivityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserActivityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserActivityGroupByArgs['orderBy'] }
+        : { orderBy?: UserActivityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserActivityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserActivityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserActivity model
+   */
+  readonly fields: UserActivityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserActivity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserActivity model
+   */
+  interface UserActivityFieldRefs {
+    readonly activityId: FieldRef<"UserActivity", 'BigInt'>
+    readonly userId: FieldRef<"UserActivity", 'String'>
+    readonly sessionId: FieldRef<"UserActivity", 'String'>
+    readonly eventName: FieldRef<"UserActivity", 'String'>
+    readonly screen: FieldRef<"UserActivity", 'String'>
+    readonly viewType: FieldRef<"UserActivity", 'String'>
+    readonly searchQuery: FieldRef<"UserActivity", 'String'>
+    readonly resultCount: FieldRef<"UserActivity", 'Int'>
+    readonly occurredAt: FieldRef<"UserActivity", 'DateTime'>
+    readonly createdAt: FieldRef<"UserActivity", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserActivity findUnique
+   */
+  export type UserActivityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserActivity to fetch.
+     */
+    where: UserActivityWhereUniqueInput
+  }
+
+  /**
+   * UserActivity findUniqueOrThrow
+   */
+  export type UserActivityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserActivity to fetch.
+     */
+    where: UserActivityWhereUniqueInput
+  }
+
+  /**
+   * UserActivity findFirst
+   */
+  export type UserActivityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserActivity to fetch.
+     */
+    where?: UserActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserActivities to fetch.
+     */
+    orderBy?: UserActivityOrderByWithRelationInput | UserActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserActivities.
+     */
+    cursor?: UserActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserActivities.
+     */
+    distinct?: UserActivityScalarFieldEnum | UserActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserActivity findFirstOrThrow
+   */
+  export type UserActivityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserActivity to fetch.
+     */
+    where?: UserActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserActivities to fetch.
+     */
+    orderBy?: UserActivityOrderByWithRelationInput | UserActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserActivities.
+     */
+    cursor?: UserActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserActivities.
+     */
+    distinct?: UserActivityScalarFieldEnum | UserActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserActivity findMany
+   */
+  export type UserActivityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserActivities to fetch.
+     */
+    where?: UserActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserActivities to fetch.
+     */
+    orderBy?: UserActivityOrderByWithRelationInput | UserActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserActivities.
+     */
+    cursor?: UserActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserActivities.
+     */
+    skip?: number
+    distinct?: UserActivityScalarFieldEnum | UserActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserActivity create
+   */
+  export type UserActivityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserActivity.
+     */
+    data: XOR<UserActivityCreateInput, UserActivityUncheckedCreateInput>
+  }
+
+  /**
+   * UserActivity createMany
+   */
+  export type UserActivityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserActivities.
+     */
+    data: UserActivityCreateManyInput | UserActivityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserActivity createManyAndReturn
+   */
+  export type UserActivityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * The data used to create many UserActivities.
+     */
+    data: UserActivityCreateManyInput | UserActivityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserActivity update
+   */
+  export type UserActivityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserActivity.
+     */
+    data: XOR<UserActivityUpdateInput, UserActivityUncheckedUpdateInput>
+    /**
+     * Choose, which UserActivity to update.
+     */
+    where: UserActivityWhereUniqueInput
+  }
+
+  /**
+   * UserActivity updateMany
+   */
+  export type UserActivityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserActivities.
+     */
+    data: XOR<UserActivityUpdateManyMutationInput, UserActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which UserActivities to update
+     */
+    where?: UserActivityWhereInput
+    /**
+     * Limit how many UserActivities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserActivity updateManyAndReturn
+   */
+  export type UserActivityUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * The data used to update UserActivities.
+     */
+    data: XOR<UserActivityUpdateManyMutationInput, UserActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which UserActivities to update
+     */
+    where?: UserActivityWhereInput
+    /**
+     * Limit how many UserActivities to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserActivity upsert
+   */
+  export type UserActivityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserActivity to update in case it exists.
+     */
+    where: UserActivityWhereUniqueInput
+    /**
+     * In case the UserActivity found by the `where` argument doesn't exist, create a new UserActivity with this data.
+     */
+    create: XOR<UserActivityCreateInput, UserActivityUncheckedCreateInput>
+    /**
+     * In case the UserActivity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserActivityUpdateInput, UserActivityUncheckedUpdateInput>
+  }
+
+  /**
+   * UserActivity delete
+   */
+  export type UserActivityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
+    /**
+     * Filter which UserActivity to delete.
+     */
+    where: UserActivityWhereUniqueInput
+  }
+
+  /**
+   * UserActivity deleteMany
+   */
+  export type UserActivityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserActivities to delete
+     */
+    where?: UserActivityWhereInput
+    /**
+     * Limit how many UserActivities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * UserActivity without action
+   */
+  export type UserActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserActivity
+     */
+    select?: UserActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UserActivity
+     */
+    omit?: UserActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserActivityInclude<ExtArgs> | null
   }
 
 
@@ -44724,6 +46107,7 @@ export namespace Prisma {
     role: 'role',
     isActive: 'isActive',
     lastLoginAt: 'lastLoginAt',
+    passwordChangedAt: 'passwordChangedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -44767,6 +46151,7 @@ export namespace Prisma {
     adminId: 'adminId',
     action: 'action',
     targetUserId: 'targetUserId',
+    targetAdminId: 'targetAdminId',
     targetScope: 'targetScope',
     beforeValue: 'beforeValue',
     afterValue: 'afterValue',
@@ -44779,6 +46164,22 @@ export namespace Prisma {
   };
 
   export type AdminAuditLogScalarFieldEnum = (typeof AdminAuditLogScalarFieldEnum)[keyof typeof AdminAuditLogScalarFieldEnum]
+
+
+  export const UserActivityScalarFieldEnum: {
+    activityId: 'activityId',
+    userId: 'userId',
+    sessionId: 'sessionId',
+    eventName: 'eventName',
+    screen: 'screen',
+    viewType: 'viewType',
+    searchQuery: 'searchQuery',
+    resultCount: 'resultCount',
+    occurredAt: 'occurredAt',
+    createdAt: 'createdAt'
+  };
+
+  export type UserActivityScalarFieldEnum = (typeof UserActivityScalarFieldEnum)[keyof typeof UserActivityScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -45356,6 +46757,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryListRelationFilter
     planHistories?: UserPlanHistoryListRelationFilter
     auditLogs?: AdminAuditLogListRelationFilter
+    activities?: UserActivityListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -45385,6 +46787,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryOrderByRelationAggregateInput
     planHistories?: UserPlanHistoryOrderByRelationAggregateInput
     auditLogs?: AdminAuditLogOrderByRelationAggregateInput
+    activities?: UserActivityOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -45420,6 +46823,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryListRelationFilter
     planHistories?: UserPlanHistoryListRelationFilter
     auditLogs?: AdminAuditLogListRelationFilter
+    activities?: UserActivityListRelationFilter
   }, "userId" | "username_deletedAt" | "email_deletedAt" | "provider_socialId_deletedAt">
 
   export type UserOrderByWithAggregationInput = {
@@ -47794,10 +49198,12 @@ export namespace Prisma {
     role?: EnumAdminRoleFilter<"Admin"> | $Enums.AdminRole
     isActive?: BoolFilter<"Admin"> | boolean
     lastLoginAt?: DateTimeNullableFilter<"Admin"> | Date | string | null
+    passwordChangedAt?: DateTimeNullableFilter<"Admin"> | Date | string | null
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Admin"> | Date | string | null
     auditLogs?: AdminAuditLogListRelationFilter
+    targetedAuditLogs?: AdminAuditLogListRelationFilter
     planHistories?: UserPlanHistoryListRelationFilter
   }
 
@@ -47809,10 +49215,12 @@ export namespace Prisma {
     role?: SortOrder
     isActive?: SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
+    passwordChangedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     auditLogs?: AdminAuditLogOrderByRelationAggregateInput
+    targetedAuditLogs?: AdminAuditLogOrderByRelationAggregateInput
     planHistories?: UserPlanHistoryOrderByRelationAggregateInput
   }
 
@@ -47828,10 +49236,12 @@ export namespace Prisma {
     role?: EnumAdminRoleFilter<"Admin"> | $Enums.AdminRole
     isActive?: BoolFilter<"Admin"> | boolean
     lastLoginAt?: DateTimeNullableFilter<"Admin"> | Date | string | null
+    passwordChangedAt?: DateTimeNullableFilter<"Admin"> | Date | string | null
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Admin"> | Date | string | null
     auditLogs?: AdminAuditLogListRelationFilter
+    targetedAuditLogs?: AdminAuditLogListRelationFilter
     planHistories?: UserPlanHistoryListRelationFilter
   }, "adminId" | "loginId_deletedAt">
 
@@ -47843,6 +49253,7 @@ export namespace Prisma {
     role?: SortOrder
     isActive?: SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
+    passwordChangedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -47862,6 +49273,7 @@ export namespace Prisma {
     role?: EnumAdminRoleWithAggregatesFilter<"Admin"> | $Enums.AdminRole
     isActive?: BoolWithAggregatesFilter<"Admin"> | boolean
     lastLoginAt?: DateTimeNullableWithAggregatesFilter<"Admin"> | Date | string | null
+    passwordChangedAt?: DateTimeNullableWithAggregatesFilter<"Admin"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Admin"> | Date | string | null
@@ -48028,6 +49440,7 @@ export namespace Prisma {
     adminId?: UuidFilter<"AdminAuditLog"> | string
     action?: EnumAdminAuditActionFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
     targetUserId?: UuidNullableFilter<"AdminAuditLog"> | string | null
+    targetAdminId?: UuidNullableFilter<"AdminAuditLog"> | string | null
     targetScope?: StringNullableFilter<"AdminAuditLog"> | string | null
     beforeValue?: JsonNullableFilter<"AdminAuditLog">
     afterValue?: JsonNullableFilter<"AdminAuditLog">
@@ -48039,6 +49452,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AdminAuditLog"> | Date | string
     admin?: XOR<AdminScalarRelationFilter, AdminWhereInput>
     targetUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    targetAdmin?: XOR<AdminNullableScalarRelationFilter, AdminWhereInput> | null
   }
 
   export type AdminAuditLogOrderByWithRelationInput = {
@@ -48046,6 +49460,7 @@ export namespace Prisma {
     adminId?: SortOrder
     action?: SortOrder
     targetUserId?: SortOrderInput | SortOrder
+    targetAdminId?: SortOrderInput | SortOrder
     targetScope?: SortOrderInput | SortOrder
     beforeValue?: SortOrderInput | SortOrder
     afterValue?: SortOrderInput | SortOrder
@@ -48057,6 +49472,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     admin?: AdminOrderByWithRelationInput
     targetUser?: UserOrderByWithRelationInput
+    targetAdmin?: AdminOrderByWithRelationInput
   }
 
   export type AdminAuditLogWhereUniqueInput = Prisma.AtLeast<{
@@ -48067,6 +49483,7 @@ export namespace Prisma {
     adminId?: UuidFilter<"AdminAuditLog"> | string
     action?: EnumAdminAuditActionFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
     targetUserId?: UuidNullableFilter<"AdminAuditLog"> | string | null
+    targetAdminId?: UuidNullableFilter<"AdminAuditLog"> | string | null
     targetScope?: StringNullableFilter<"AdminAuditLog"> | string | null
     beforeValue?: JsonNullableFilter<"AdminAuditLog">
     afterValue?: JsonNullableFilter<"AdminAuditLog">
@@ -48078,6 +49495,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AdminAuditLog"> | Date | string
     admin?: XOR<AdminScalarRelationFilter, AdminWhereInput>
     targetUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    targetAdmin?: XOR<AdminNullableScalarRelationFilter, AdminWhereInput> | null
   }, "logId">
 
   export type AdminAuditLogOrderByWithAggregationInput = {
@@ -48085,6 +49503,7 @@ export namespace Prisma {
     adminId?: SortOrder
     action?: SortOrder
     targetUserId?: SortOrderInput | SortOrder
+    targetAdminId?: SortOrderInput | SortOrder
     targetScope?: SortOrderInput | SortOrder
     beforeValue?: SortOrderInput | SortOrder
     afterValue?: SortOrderInput | SortOrder
@@ -48107,6 +49526,7 @@ export namespace Prisma {
     adminId?: UuidWithAggregatesFilter<"AdminAuditLog"> | string
     action?: EnumAdminAuditActionWithAggregatesFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
     targetUserId?: UuidNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    targetAdminId?: UuidNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     targetScope?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     beforeValue?: JsonNullableWithAggregatesFilter<"AdminAuditLog">
     afterValue?: JsonNullableWithAggregatesFilter<"AdminAuditLog">
@@ -48116,6 +49536,88 @@ export namespace Prisma {
     ipAddress?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     userAgent?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"AdminAuditLog"> | Date | string
+  }
+
+  export type UserActivityWhereInput = {
+    AND?: UserActivityWhereInput | UserActivityWhereInput[]
+    OR?: UserActivityWhereInput[]
+    NOT?: UserActivityWhereInput | UserActivityWhereInput[]
+    activityId?: BigIntFilter<"UserActivity"> | bigint | number
+    userId?: UuidFilter<"UserActivity"> | string
+    sessionId?: StringFilter<"UserActivity"> | string
+    eventName?: StringFilter<"UserActivity"> | string
+    screen?: StringNullableFilter<"UserActivity"> | string | null
+    viewType?: StringNullableFilter<"UserActivity"> | string | null
+    searchQuery?: StringNullableFilter<"UserActivity"> | string | null
+    resultCount?: IntNullableFilter<"UserActivity"> | number | null
+    occurredAt?: DateTimeFilter<"UserActivity"> | Date | string
+    createdAt?: DateTimeFilter<"UserActivity"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type UserActivityOrderByWithRelationInput = {
+    activityId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    eventName?: SortOrder
+    screen?: SortOrderInput | SortOrder
+    viewType?: SortOrderInput | SortOrder
+    searchQuery?: SortOrderInput | SortOrder
+    resultCount?: SortOrderInput | SortOrder
+    occurredAt?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type UserActivityWhereUniqueInput = Prisma.AtLeast<{
+    activityId?: bigint | number
+    AND?: UserActivityWhereInput | UserActivityWhereInput[]
+    OR?: UserActivityWhereInput[]
+    NOT?: UserActivityWhereInput | UserActivityWhereInput[]
+    userId?: UuidFilter<"UserActivity"> | string
+    sessionId?: StringFilter<"UserActivity"> | string
+    eventName?: StringFilter<"UserActivity"> | string
+    screen?: StringNullableFilter<"UserActivity"> | string | null
+    viewType?: StringNullableFilter<"UserActivity"> | string | null
+    searchQuery?: StringNullableFilter<"UserActivity"> | string | null
+    resultCount?: IntNullableFilter<"UserActivity"> | number | null
+    occurredAt?: DateTimeFilter<"UserActivity"> | Date | string
+    createdAt?: DateTimeFilter<"UserActivity"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "activityId">
+
+  export type UserActivityOrderByWithAggregationInput = {
+    activityId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    eventName?: SortOrder
+    screen?: SortOrderInput | SortOrder
+    viewType?: SortOrderInput | SortOrder
+    searchQuery?: SortOrderInput | SortOrder
+    resultCount?: SortOrderInput | SortOrder
+    occurredAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: UserActivityCountOrderByAggregateInput
+    _avg?: UserActivityAvgOrderByAggregateInput
+    _max?: UserActivityMaxOrderByAggregateInput
+    _min?: UserActivityMinOrderByAggregateInput
+    _sum?: UserActivitySumOrderByAggregateInput
+  }
+
+  export type UserActivityScalarWhereWithAggregatesInput = {
+    AND?: UserActivityScalarWhereWithAggregatesInput | UserActivityScalarWhereWithAggregatesInput[]
+    OR?: UserActivityScalarWhereWithAggregatesInput[]
+    NOT?: UserActivityScalarWhereWithAggregatesInput | UserActivityScalarWhereWithAggregatesInput[]
+    activityId?: BigIntWithAggregatesFilter<"UserActivity"> | bigint | number
+    userId?: UuidWithAggregatesFilter<"UserActivity"> | string
+    sessionId?: StringWithAggregatesFilter<"UserActivity"> | string
+    eventName?: StringWithAggregatesFilter<"UserActivity"> | string
+    screen?: StringNullableWithAggregatesFilter<"UserActivity"> | string | null
+    viewType?: StringNullableWithAggregatesFilter<"UserActivity"> | string | null
+    searchQuery?: StringNullableWithAggregatesFilter<"UserActivity"> | string | null
+    resultCount?: IntNullableWithAggregatesFilter<"UserActivity"> | number | null
+    occurredAt?: DateTimeWithAggregatesFilter<"UserActivity"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"UserActivity"> | Date | string
   }
 
   export type ThemeCreateInput = {
@@ -48366,6 +49868,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -48395,6 +49898,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -48424,6 +49928,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -48453,6 +49958,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -51152,10 +52658,12 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    targetedAuditLogs?: AdminAuditLogCreateNestedManyWithoutTargetAdminInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutAdminInput
   }
 
@@ -51167,10 +52675,12 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    targetedAuditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetAdminInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutAdminInput
   }
 
@@ -51182,10 +52692,12 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    targetedAuditLogs?: AdminAuditLogUpdateManyWithoutTargetAdminNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutAdminNestedInput
   }
 
@@ -51197,10 +52709,12 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    targetedAuditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetAdminNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutAdminNestedInput
   }
 
@@ -51212,6 +52726,7 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -51225,6 +52740,7 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51238,6 +52754,7 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51422,6 +52939,7 @@ export namespace Prisma {
     createdAt?: Date | string
     admin: AdminCreateNestedOneWithoutAuditLogsInput
     targetUser?: UserCreateNestedOneWithoutAuditLogsInput
+    targetAdmin?: AdminCreateNestedOneWithoutTargetedAuditLogsInput
   }
 
   export type AdminAuditLogUncheckedCreateInput = {
@@ -51429,6 +52947,7 @@ export namespace Prisma {
     adminId: string
     action: $Enums.AdminAuditAction
     targetUserId?: string | null
+    targetAdminId?: string | null
     targetScope?: string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -51454,6 +52973,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     admin?: AdminUpdateOneRequiredWithoutAuditLogsNestedInput
     targetUser?: UserUpdateOneWithoutAuditLogsNestedInput
+    targetAdmin?: AdminUpdateOneWithoutTargetedAuditLogsNestedInput
   }
 
   export type AdminAuditLogUncheckedUpdateInput = {
@@ -51461,6 +52981,7 @@ export namespace Prisma {
     adminId?: StringFieldUpdateOperationsInput | string
     action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
     targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAdminId?: NullableStringFieldUpdateOperationsInput | string | null
     targetScope?: NullableStringFieldUpdateOperationsInput | string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -51477,6 +52998,7 @@ export namespace Prisma {
     adminId: string
     action: $Enums.AdminAuditAction
     targetUserId?: string | null
+    targetAdminId?: string | null
     targetScope?: string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -51507,6 +53029,7 @@ export namespace Prisma {
     adminId?: StringFieldUpdateOperationsInput | string
     action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
     targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAdminId?: NullableStringFieldUpdateOperationsInput | string | null
     targetScope?: NullableStringFieldUpdateOperationsInput | string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -51515,6 +53038,96 @@ export namespace Prisma {
     failureCode?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserActivityCreateInput = {
+    activityId?: bigint | number
+    sessionId: string
+    eventName: string
+    screen?: string | null
+    viewType?: string | null
+    searchQuery?: string | null
+    resultCount?: number | null
+    occurredAt: Date | string
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutActivitiesInput
+  }
+
+  export type UserActivityUncheckedCreateInput = {
+    activityId?: bigint | number
+    userId: string
+    sessionId: string
+    eventName: string
+    screen?: string | null
+    viewType?: string | null
+    searchQuery?: string | null
+    resultCount?: number | null
+    occurredAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type UserActivityUpdateInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutActivitiesNestedInput
+  }
+
+  export type UserActivityUncheckedUpdateInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserActivityCreateManyInput = {
+    activityId?: bigint | number
+    userId: string
+    sessionId: string
+    eventName: string
+    screen?: string | null
+    viewType?: string | null
+    searchQuery?: string | null
+    resultCount?: number | null
+    occurredAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type UserActivityUpdateManyMutationInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserActivityUncheckedUpdateManyInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    userId?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -51958,6 +53571,12 @@ export namespace Prisma {
     none?: AdminAuditLogWhereInput
   }
 
+  export type UserActivityListRelationFilter = {
+    every?: UserActivityWhereInput
+    some?: UserActivityWhereInput
+    none?: UserActivityWhereInput
+  }
+
   export type UserWatchlistOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -51991,6 +53610,10 @@ export namespace Prisma {
   }
 
   export type AdminAuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserActivityOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -54156,6 +55779,7 @@ export namespace Prisma {
     role?: SortOrder
     isActive?: SortOrder
     lastLoginAt?: SortOrder
+    passwordChangedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -54169,6 +55793,7 @@ export namespace Prisma {
     role?: SortOrder
     isActive?: SortOrder
     lastLoginAt?: SortOrder
+    passwordChangedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -54182,6 +55807,7 @@ export namespace Prisma {
     role?: SortOrder
     isActive?: SortOrder
     lastLoginAt?: SortOrder
+    passwordChangedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -54291,6 +55917,7 @@ export namespace Prisma {
     adminId?: SortOrder
     action?: SortOrder
     targetUserId?: SortOrder
+    targetAdminId?: SortOrder
     targetScope?: SortOrder
     beforeValue?: SortOrder
     afterValue?: SortOrder
@@ -54307,6 +55934,7 @@ export namespace Prisma {
     adminId?: SortOrder
     action?: SortOrder
     targetUserId?: SortOrder
+    targetAdminId?: SortOrder
     targetScope?: SortOrder
     reason?: SortOrder
     success?: SortOrder
@@ -54321,6 +55949,7 @@ export namespace Prisma {
     adminId?: SortOrder
     action?: SortOrder
     targetUserId?: SortOrder
+    targetAdminId?: SortOrder
     targetScope?: SortOrder
     reason?: SortOrder
     success?: SortOrder
@@ -54338,6 +55967,55 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAdminAuditActionFilter<$PrismaModel>
     _max?: NestedEnumAdminAuditActionFilter<$PrismaModel>
+  }
+
+  export type UserActivityCountOrderByAggregateInput = {
+    activityId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    eventName?: SortOrder
+    screen?: SortOrder
+    viewType?: SortOrder
+    searchQuery?: SortOrder
+    resultCount?: SortOrder
+    occurredAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserActivityAvgOrderByAggregateInput = {
+    activityId?: SortOrder
+    resultCount?: SortOrder
+  }
+
+  export type UserActivityMaxOrderByAggregateInput = {
+    activityId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    eventName?: SortOrder
+    screen?: SortOrder
+    viewType?: SortOrder
+    searchQuery?: SortOrder
+    resultCount?: SortOrder
+    occurredAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserActivityMinOrderByAggregateInput = {
+    activityId?: SortOrder
+    userId?: SortOrder
+    sessionId?: SortOrder
+    eventName?: SortOrder
+    screen?: SortOrder
+    viewType?: SortOrder
+    searchQuery?: SortOrder
+    resultCount?: SortOrder
+    occurredAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserActivitySumOrderByAggregateInput = {
+    activityId?: SortOrder
+    resultCount?: SortOrder
   }
 
   export type CompanyCreateNestedManyWithoutThemeInput = {
@@ -54776,6 +56454,13 @@ export namespace Prisma {
     connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
   }
 
+  export type UserActivityCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserActivityCreateWithoutUserInput, UserActivityUncheckedCreateWithoutUserInput> | UserActivityCreateWithoutUserInput[] | UserActivityUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserActivityCreateOrConnectWithoutUserInput | UserActivityCreateOrConnectWithoutUserInput[]
+    createMany?: UserActivityCreateManyUserInputEnvelope
+    connect?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+  }
+
   export type UserWatchlistUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<UserWatchlistCreateWithoutUserInput, UserWatchlistUncheckedCreateWithoutUserInput> | UserWatchlistCreateWithoutUserInput[] | UserWatchlistUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserWatchlistCreateOrConnectWithoutUserInput | UserWatchlistCreateOrConnectWithoutUserInput[]
@@ -54850,6 +56535,13 @@ export namespace Prisma {
     connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetUserInput | AdminAuditLogCreateOrConnectWithoutTargetUserInput[]
     createMany?: AdminAuditLogCreateManyTargetUserInputEnvelope
     connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
+  export type UserActivityUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserActivityCreateWithoutUserInput, UserActivityUncheckedCreateWithoutUserInput> | UserActivityCreateWithoutUserInput[] | UserActivityUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserActivityCreateOrConnectWithoutUserInput | UserActivityCreateOrConnectWithoutUserInput[]
+    createMany?: UserActivityCreateManyUserInputEnvelope
+    connect?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
   }
 
   export type EnumAuthProviderFieldUpdateOperationsInput = {
@@ -55018,6 +56710,20 @@ export namespace Prisma {
     deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
   }
 
+  export type UserActivityUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserActivityCreateWithoutUserInput, UserActivityUncheckedCreateWithoutUserInput> | UserActivityCreateWithoutUserInput[] | UserActivityUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserActivityCreateOrConnectWithoutUserInput | UserActivityCreateOrConnectWithoutUserInput[]
+    upsert?: UserActivityUpsertWithWhereUniqueWithoutUserInput | UserActivityUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserActivityCreateManyUserInputEnvelope
+    set?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    disconnect?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    delete?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    connect?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    update?: UserActivityUpdateWithWhereUniqueWithoutUserInput | UserActivityUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserActivityUpdateManyWithWhereWithoutUserInput | UserActivityUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserActivityScalarWhereInput | UserActivityScalarWhereInput[]
+  }
+
   export type UserWatchlistUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<UserWatchlistCreateWithoutUserInput, UserWatchlistUncheckedCreateWithoutUserInput> | UserWatchlistCreateWithoutUserInput[] | UserWatchlistUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserWatchlistCreateOrConnectWithoutUserInput | UserWatchlistCreateOrConnectWithoutUserInput[]
@@ -55166,6 +56872,20 @@ export namespace Prisma {
     update?: AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput | AdminAuditLogUpdateWithWhereUniqueWithoutTargetUserInput[]
     updateMany?: AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput | AdminAuditLogUpdateManyWithWhereWithoutTargetUserInput[]
     deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
+  export type UserActivityUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserActivityCreateWithoutUserInput, UserActivityUncheckedCreateWithoutUserInput> | UserActivityCreateWithoutUserInput[] | UserActivityUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserActivityCreateOrConnectWithoutUserInput | UserActivityCreateOrConnectWithoutUserInput[]
+    upsert?: UserActivityUpsertWithWhereUniqueWithoutUserInput | UserActivityUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserActivityCreateManyUserInputEnvelope
+    set?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    disconnect?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    delete?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    connect?: UserActivityWhereUniqueInput | UserActivityWhereUniqueInput[]
+    update?: UserActivityUpdateWithWhereUniqueWithoutUserInput | UserActivityUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserActivityUpdateManyWithWhereWithoutUserInput | UserActivityUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserActivityScalarWhereInput | UserActivityScalarWhereInput[]
   }
 
   export type ThemeCreateNestedOneWithoutCompaniesInput = {
@@ -55765,6 +57485,13 @@ export namespace Prisma {
     connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
   }
 
+  export type AdminAuditLogCreateNestedManyWithoutTargetAdminInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetAdminInput, AdminAuditLogUncheckedCreateWithoutTargetAdminInput> | AdminAuditLogCreateWithoutTargetAdminInput[] | AdminAuditLogUncheckedCreateWithoutTargetAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetAdminInput | AdminAuditLogCreateOrConnectWithoutTargetAdminInput[]
+    createMany?: AdminAuditLogCreateManyTargetAdminInputEnvelope
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
   export type UserPlanHistoryCreateNestedManyWithoutAdminInput = {
     create?: XOR<UserPlanHistoryCreateWithoutAdminInput, UserPlanHistoryUncheckedCreateWithoutAdminInput> | UserPlanHistoryCreateWithoutAdminInput[] | UserPlanHistoryUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: UserPlanHistoryCreateOrConnectWithoutAdminInput | UserPlanHistoryCreateOrConnectWithoutAdminInput[]
@@ -55776,6 +57503,13 @@ export namespace Prisma {
     create?: XOR<AdminAuditLogCreateWithoutAdminInput, AdminAuditLogUncheckedCreateWithoutAdminInput> | AdminAuditLogCreateWithoutAdminInput[] | AdminAuditLogUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: AdminAuditLogCreateOrConnectWithoutAdminInput | AdminAuditLogCreateOrConnectWithoutAdminInput[]
     createMany?: AdminAuditLogCreateManyAdminInputEnvelope
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+  }
+
+  export type AdminAuditLogUncheckedCreateNestedManyWithoutTargetAdminInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetAdminInput, AdminAuditLogUncheckedCreateWithoutTargetAdminInput> | AdminAuditLogCreateWithoutTargetAdminInput[] | AdminAuditLogUncheckedCreateWithoutTargetAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetAdminInput | AdminAuditLogCreateOrConnectWithoutTargetAdminInput[]
+    createMany?: AdminAuditLogCreateManyTargetAdminInputEnvelope
     connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
   }
 
@@ -55804,6 +57538,20 @@ export namespace Prisma {
     deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
   }
 
+  export type AdminAuditLogUpdateManyWithoutTargetAdminNestedInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetAdminInput, AdminAuditLogUncheckedCreateWithoutTargetAdminInput> | AdminAuditLogCreateWithoutTargetAdminInput[] | AdminAuditLogUncheckedCreateWithoutTargetAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetAdminInput | AdminAuditLogCreateOrConnectWithoutTargetAdminInput[]
+    upsert?: AdminAuditLogUpsertWithWhereUniqueWithoutTargetAdminInput | AdminAuditLogUpsertWithWhereUniqueWithoutTargetAdminInput[]
+    createMany?: AdminAuditLogCreateManyTargetAdminInputEnvelope
+    set?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    disconnect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    delete?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    update?: AdminAuditLogUpdateWithWhereUniqueWithoutTargetAdminInput | AdminAuditLogUpdateWithWhereUniqueWithoutTargetAdminInput[]
+    updateMany?: AdminAuditLogUpdateManyWithWhereWithoutTargetAdminInput | AdminAuditLogUpdateManyWithWhereWithoutTargetAdminInput[]
+    deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
   export type UserPlanHistoryUpdateManyWithoutAdminNestedInput = {
     create?: XOR<UserPlanHistoryCreateWithoutAdminInput, UserPlanHistoryUncheckedCreateWithoutAdminInput> | UserPlanHistoryCreateWithoutAdminInput[] | UserPlanHistoryUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: UserPlanHistoryCreateOrConnectWithoutAdminInput | UserPlanHistoryCreateOrConnectWithoutAdminInput[]
@@ -55829,6 +57577,20 @@ export namespace Prisma {
     connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
     update?: AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput | AdminAuditLogUpdateWithWhereUniqueWithoutAdminInput[]
     updateMany?: AdminAuditLogUpdateManyWithWhereWithoutAdminInput | AdminAuditLogUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
+  }
+
+  export type AdminAuditLogUncheckedUpdateManyWithoutTargetAdminNestedInput = {
+    create?: XOR<AdminAuditLogCreateWithoutTargetAdminInput, AdminAuditLogUncheckedCreateWithoutTargetAdminInput> | AdminAuditLogCreateWithoutTargetAdminInput[] | AdminAuditLogUncheckedCreateWithoutTargetAdminInput[]
+    connectOrCreate?: AdminAuditLogCreateOrConnectWithoutTargetAdminInput | AdminAuditLogCreateOrConnectWithoutTargetAdminInput[]
+    upsert?: AdminAuditLogUpsertWithWhereUniqueWithoutTargetAdminInput | AdminAuditLogUpsertWithWhereUniqueWithoutTargetAdminInput[]
+    createMany?: AdminAuditLogCreateManyTargetAdminInputEnvelope
+    set?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    disconnect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    delete?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    connect?: AdminAuditLogWhereUniqueInput | AdminAuditLogWhereUniqueInput[]
+    update?: AdminAuditLogUpdateWithWhereUniqueWithoutTargetAdminInput | AdminAuditLogUpdateWithWhereUniqueWithoutTargetAdminInput[]
+    updateMany?: AdminAuditLogUpdateManyWithWhereWithoutTargetAdminInput | AdminAuditLogUpdateManyWithWhereWithoutTargetAdminInput[]
     deleteMany?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
   }
 
@@ -55902,6 +57664,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type AdminCreateNestedOneWithoutTargetedAuditLogsInput = {
+    create?: XOR<AdminCreateWithoutTargetedAuditLogsInput, AdminUncheckedCreateWithoutTargetedAuditLogsInput>
+    connectOrCreate?: AdminCreateOrConnectWithoutTargetedAuditLogsInput
+    connect?: AdminWhereUniqueInput
+  }
+
   export type EnumAdminAuditActionFieldUpdateOperationsInput = {
     set?: $Enums.AdminAuditAction
   }
@@ -55922,6 +57690,30 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuditLogsInput, UserUpdateWithoutAuditLogsInput>, UserUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type AdminUpdateOneWithoutTargetedAuditLogsNestedInput = {
+    create?: XOR<AdminCreateWithoutTargetedAuditLogsInput, AdminUncheckedCreateWithoutTargetedAuditLogsInput>
+    connectOrCreate?: AdminCreateOrConnectWithoutTargetedAuditLogsInput
+    upsert?: AdminUpsertWithoutTargetedAuditLogsInput
+    disconnect?: AdminWhereInput | boolean
+    delete?: AdminWhereInput | boolean
+    connect?: AdminWhereUniqueInput
+    update?: XOR<XOR<AdminUpdateToOneWithWhereWithoutTargetedAuditLogsInput, AdminUpdateWithoutTargetedAuditLogsInput>, AdminUncheckedUpdateWithoutTargetedAuditLogsInput>
+  }
+
+  export type UserCreateNestedOneWithoutActivitiesInput = {
+    create?: XOR<UserCreateWithoutActivitiesInput, UserUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutActivitiesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutActivitiesNestedInput = {
+    create?: XOR<UserCreateWithoutActivitiesInput, UserUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutActivitiesInput
+    upsert?: UserUpsertWithoutActivitiesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutActivitiesInput, UserUpdateWithoutActivitiesInput>, UserUncheckedUpdateWithoutActivitiesInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -57602,12 +59394,14 @@ export namespace Prisma {
     userAgent?: string | null
     createdAt?: Date | string
     admin: AdminCreateNestedOneWithoutAuditLogsInput
+    targetAdmin?: AdminCreateNestedOneWithoutTargetedAuditLogsInput
   }
 
   export type AdminAuditLogUncheckedCreateWithoutTargetUserInput = {
     logId?: string
     adminId: string
     action: $Enums.AdminAuditAction
+    targetAdminId?: string | null
     targetScope?: string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -57626,6 +59420,40 @@ export namespace Prisma {
 
   export type AdminAuditLogCreateManyTargetUserInputEnvelope = {
     data: AdminAuditLogCreateManyTargetUserInput | AdminAuditLogCreateManyTargetUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserActivityCreateWithoutUserInput = {
+    activityId?: bigint | number
+    sessionId: string
+    eventName: string
+    screen?: string | null
+    viewType?: string | null
+    searchQuery?: string | null
+    resultCount?: number | null
+    occurredAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type UserActivityUncheckedCreateWithoutUserInput = {
+    activityId?: bigint | number
+    sessionId: string
+    eventName: string
+    screen?: string | null
+    viewType?: string | null
+    searchQuery?: string | null
+    resultCount?: number | null
+    occurredAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type UserActivityCreateOrConnectWithoutUserInput = {
+    where: UserActivityWhereUniqueInput
+    create: XOR<UserActivityCreateWithoutUserInput, UserActivityUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserActivityCreateManyUserInputEnvelope = {
+    data: UserActivityCreateManyUserInput | UserActivityCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -57961,6 +59789,7 @@ export namespace Prisma {
     adminId?: UuidFilter<"AdminAuditLog"> | string
     action?: EnumAdminAuditActionFilter<"AdminAuditLog"> | $Enums.AdminAuditAction
     targetUserId?: UuidNullableFilter<"AdminAuditLog"> | string | null
+    targetAdminId?: UuidNullableFilter<"AdminAuditLog"> | string | null
     targetScope?: StringNullableFilter<"AdminAuditLog"> | string | null
     beforeValue?: JsonNullableFilter<"AdminAuditLog">
     afterValue?: JsonNullableFilter<"AdminAuditLog">
@@ -57970,6 +59799,38 @@ export namespace Prisma {
     ipAddress?: StringNullableFilter<"AdminAuditLog"> | string | null
     userAgent?: StringNullableFilter<"AdminAuditLog"> | string | null
     createdAt?: DateTimeFilter<"AdminAuditLog"> | Date | string
+  }
+
+  export type UserActivityUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserActivityWhereUniqueInput
+    update: XOR<UserActivityUpdateWithoutUserInput, UserActivityUncheckedUpdateWithoutUserInput>
+    create: XOR<UserActivityCreateWithoutUserInput, UserActivityUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserActivityUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserActivityWhereUniqueInput
+    data: XOR<UserActivityUpdateWithoutUserInput, UserActivityUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserActivityUpdateManyWithWhereWithoutUserInput = {
+    where: UserActivityScalarWhereInput
+    data: XOR<UserActivityUpdateManyMutationInput, UserActivityUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type UserActivityScalarWhereInput = {
+    AND?: UserActivityScalarWhereInput | UserActivityScalarWhereInput[]
+    OR?: UserActivityScalarWhereInput[]
+    NOT?: UserActivityScalarWhereInput | UserActivityScalarWhereInput[]
+    activityId?: BigIntFilter<"UserActivity"> | bigint | number
+    userId?: UuidFilter<"UserActivity"> | string
+    sessionId?: StringFilter<"UserActivity"> | string
+    eventName?: StringFilter<"UserActivity"> | string
+    screen?: StringNullableFilter<"UserActivity"> | string | null
+    viewType?: StringNullableFilter<"UserActivity"> | string | null
+    searchQuery?: StringNullableFilter<"UserActivity"> | string | null
+    resultCount?: IntNullableFilter<"UserActivity"> | number | null
+    occurredAt?: DateTimeFilter<"UserActivity"> | Date | string
+    createdAt?: DateTimeFilter<"UserActivity"> | Date | string
   }
 
   export type ThemeCreateWithoutCompaniesInput = {
@@ -58190,6 +60051,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWatchlistInput = {
@@ -58218,6 +60080,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWatchlistInput = {
@@ -58321,6 +60184,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWatchlistInput = {
@@ -58349,6 +60213,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyUpsertWithoutWatchlistInput = {
@@ -58447,6 +60312,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWatchlistThemesInput = {
@@ -58475,6 +60341,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWatchlistThemesInput = {
@@ -58558,6 +60425,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWatchlistThemesInput = {
@@ -58586,6 +60454,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ThemeUpsertWithoutWatchlistUsersInput = {
@@ -58790,6 +60659,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRsFilterPresetsInput = {
@@ -58818,6 +60688,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRsFilterPresetsInput = {
@@ -58890,6 +60761,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRsFilterPresetsInput = {
@@ -58918,6 +60790,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type RsFilterPeriodUpsertWithWhereUniqueWithoutPresetInput = {
@@ -59023,6 +60896,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSearchFilterPresetsInput = {
@@ -59051,6 +60925,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSearchFilterPresetsInput = {
@@ -59095,6 +60970,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSearchFilterPresetsInput = {
@@ -59123,6 +60999,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CompanyCreateWithoutPriceHistoryInput = {
@@ -59231,6 +61108,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutApiCallLogsInput = {
@@ -59259,6 +61137,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutApiCallLogsInput = {
@@ -59303,6 +61182,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutApiCallLogsInput = {
@@ -59331,6 +61211,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ThemeCreateWithoutDailySnapshotsInput = {
@@ -59527,6 +61408,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSubscriptionInput = {
@@ -59555,6 +61437,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSubscriptionInput = {
@@ -59645,6 +61528,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSubscriptionInput = {
@@ -59673,6 +61557,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PaymentUpsertWithWhereUniqueWithoutSubscriptionInput = {
@@ -59717,6 +61602,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPaymentCardsInput = {
@@ -59745,6 +61631,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPaymentCardsInput = {
@@ -59789,6 +61676,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPaymentCardsInput = {
@@ -59817,6 +61705,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutPaymentsInput = {
@@ -59845,6 +61734,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -59873,6 +61763,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -59956,6 +61847,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -59984,6 +61876,7 @@ export namespace Prisma {
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserSubscriptionUpsertWithoutPaymentsInput = {
@@ -60044,12 +61937,14 @@ export namespace Prisma {
     userAgent?: string | null
     createdAt?: Date | string
     targetUser?: UserCreateNestedOneWithoutAuditLogsInput
+    targetAdmin?: AdminCreateNestedOneWithoutTargetedAuditLogsInput
   }
 
   export type AdminAuditLogUncheckedCreateWithoutAdminInput = {
     logId?: string
     action: $Enums.AdminAuditAction
     targetUserId?: string | null
+    targetAdminId?: string | null
     targetScope?: string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -60068,6 +61963,48 @@ export namespace Prisma {
 
   export type AdminAuditLogCreateManyAdminInputEnvelope = {
     data: AdminAuditLogCreateManyAdminInput | AdminAuditLogCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AdminAuditLogCreateWithoutTargetAdminInput = {
+    logId?: string
+    action: $Enums.AdminAuditAction
+    targetScope?: string | null
+    beforeValue?: NullableJsonNullValueInput | InputJsonValue
+    afterValue?: NullableJsonNullValueInput | InputJsonValue
+    reason?: string | null
+    success?: boolean
+    failureCode?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    admin: AdminCreateNestedOneWithoutAuditLogsInput
+    targetUser?: UserCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AdminAuditLogUncheckedCreateWithoutTargetAdminInput = {
+    logId?: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetUserId?: string | null
+    targetScope?: string | null
+    beforeValue?: NullableJsonNullValueInput | InputJsonValue
+    afterValue?: NullableJsonNullValueInput | InputJsonValue
+    reason?: string | null
+    success?: boolean
+    failureCode?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogCreateOrConnectWithoutTargetAdminInput = {
+    where: AdminAuditLogWhereUniqueInput
+    create: XOR<AdminAuditLogCreateWithoutTargetAdminInput, AdminAuditLogUncheckedCreateWithoutTargetAdminInput>
+  }
+
+  export type AdminAuditLogCreateManyTargetAdminInputEnvelope = {
+    data: AdminAuditLogCreateManyTargetAdminInput | AdminAuditLogCreateManyTargetAdminInput[]
     skipDuplicates?: boolean
   }
 
@@ -60121,6 +62058,22 @@ export namespace Prisma {
     data: XOR<AdminAuditLogUpdateManyMutationInput, AdminAuditLogUncheckedUpdateManyWithoutAdminInput>
   }
 
+  export type AdminAuditLogUpsertWithWhereUniqueWithoutTargetAdminInput = {
+    where: AdminAuditLogWhereUniqueInput
+    update: XOR<AdminAuditLogUpdateWithoutTargetAdminInput, AdminAuditLogUncheckedUpdateWithoutTargetAdminInput>
+    create: XOR<AdminAuditLogCreateWithoutTargetAdminInput, AdminAuditLogUncheckedCreateWithoutTargetAdminInput>
+  }
+
+  export type AdminAuditLogUpdateWithWhereUniqueWithoutTargetAdminInput = {
+    where: AdminAuditLogWhereUniqueInput
+    data: XOR<AdminAuditLogUpdateWithoutTargetAdminInput, AdminAuditLogUncheckedUpdateWithoutTargetAdminInput>
+  }
+
+  export type AdminAuditLogUpdateManyWithWhereWithoutTargetAdminInput = {
+    where: AdminAuditLogScalarWhereInput
+    data: XOR<AdminAuditLogUpdateManyMutationInput, AdminAuditLogUncheckedUpdateManyWithoutTargetAdminInput>
+  }
+
   export type UserPlanHistoryUpsertWithWhereUniqueWithoutAdminInput = {
     where: UserPlanHistoryWhereUniqueInput
     update: XOR<UserPlanHistoryUpdateWithoutAdminInput, UserPlanHistoryUncheckedUpdateWithoutAdminInput>
@@ -60163,6 +62116,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLoginHistoriesInput = {
@@ -60191,6 +62145,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLoginHistoriesInput = {
@@ -60235,6 +62190,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLoginHistoriesInput = {
@@ -60263,6 +62219,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutPlanHistoriesInput = {
@@ -60291,6 +62248,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPlanHistoriesInput = {
@@ -60319,6 +62277,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPlanHistoriesInput = {
@@ -60334,10 +62293,12 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    targetedAuditLogs?: AdminAuditLogCreateNestedManyWithoutTargetAdminInput
   }
 
   export type AdminUncheckedCreateWithoutPlanHistoriesInput = {
@@ -60348,10 +62309,12 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    targetedAuditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetAdminInput
   }
 
   export type AdminCreateOrConnectWithoutPlanHistoriesInput = {
@@ -60396,6 +62359,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPlanHistoriesInput = {
@@ -60424,6 +62388,7 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminUpsertWithoutPlanHistoriesInput = {
@@ -60445,10 +62410,12 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    targetedAuditLogs?: AdminAuditLogUpdateManyWithoutTargetAdminNestedInput
   }
 
   export type AdminUncheckedUpdateWithoutPlanHistoriesInput = {
@@ -60459,10 +62426,12 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    targetedAuditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetAdminNestedInput
   }
 
   export type AdminCreateWithoutAuditLogsInput = {
@@ -60473,9 +62442,11 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    targetedAuditLogs?: AdminAuditLogCreateNestedManyWithoutTargetAdminInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutAdminInput
   }
 
@@ -60487,9 +62458,11 @@ export namespace Prisma {
     role?: $Enums.AdminRole
     isActive?: boolean
     lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    targetedAuditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetAdminInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutAdminInput
   }
 
@@ -60524,6 +62497,7 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
+    activities?: UserActivityCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -60552,11 +62526,49 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
     planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
+    activities?: UserActivityUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAuditLogsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutAuditLogsInput, UserUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type AdminCreateWithoutTargetedAuditLogsInput = {
+    adminId?: string
+    loginId: string
+    password: string
+    name: string
+    role?: $Enums.AdminRole
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutAdminInput
+    planHistories?: UserPlanHistoryCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminUncheckedCreateWithoutTargetedAuditLogsInput = {
+    adminId?: string
+    loginId: string
+    password: string
+    name: string
+    role?: $Enums.AdminRole
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdminInput
+    planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminCreateOrConnectWithoutTargetedAuditLogsInput = {
+    where: AdminWhereUniqueInput
+    create: XOR<AdminCreateWithoutTargetedAuditLogsInput, AdminUncheckedCreateWithoutTargetedAuditLogsInput>
   }
 
   export type AdminUpsertWithoutAuditLogsInput = {
@@ -60578,9 +62590,11 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    targetedAuditLogs?: AdminAuditLogUpdateManyWithoutTargetAdminNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutAdminNestedInput
   }
 
@@ -60592,9 +62606,11 @@ export namespace Prisma {
     role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
     isActive?: BoolFieldUpdateOperationsInput | boolean
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    targetedAuditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetAdminNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutAdminNestedInput
   }
 
@@ -60635,6 +62651,7 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
+    activities?: UserActivityUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -60663,6 +62680,182 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
+    activities?: UserActivityUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type AdminUpsertWithoutTargetedAuditLogsInput = {
+    update: XOR<AdminUpdateWithoutTargetedAuditLogsInput, AdminUncheckedUpdateWithoutTargetedAuditLogsInput>
+    create: XOR<AdminCreateWithoutTargetedAuditLogsInput, AdminUncheckedCreateWithoutTargetedAuditLogsInput>
+    where?: AdminWhereInput
+  }
+
+  export type AdminUpdateToOneWithWhereWithoutTargetedAuditLogsInput = {
+    where?: AdminWhereInput
+    data: XOR<AdminUpdateWithoutTargetedAuditLogsInput, AdminUncheckedUpdateWithoutTargetedAuditLogsInput>
+  }
+
+  export type AdminUpdateWithoutTargetedAuditLogsInput = {
+    adminId?: StringFieldUpdateOperationsInput | string
+    loginId?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    auditLogs?: AdminAuditLogUpdateManyWithoutAdminNestedInput
+    planHistories?: UserPlanHistoryUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminUncheckedUpdateWithoutTargetedAuditLogsInput = {
+    adminId?: StringFieldUpdateOperationsInput | string
+    loginId?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type UserCreateWithoutActivitiesInput = {
+    userId?: string
+    username: string
+    email: string
+    password?: string | null
+    provider?: $Enums.AuthProvider
+    socialId?: string | null
+    name?: string | null
+    phone?: string | null
+    marketingConsent?: boolean
+    isTempPassword?: boolean
+    planType?: $Enums.PlanType
+    status?: $Enums.UserStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    watchlist?: UserWatchlistCreateNestedManyWithoutUserInput
+    watchlistThemes?: UserWatchlistThemeCreateNestedManyWithoutUserInput
+    rsFilterPresets?: RsFilterPresetCreateNestedManyWithoutUserInput
+    searchFilterPresets?: SearchFilterPresetCreateNestedManyWithoutUserInput
+    apiCallLogs?: KiwoomApiCallLogCreateNestedManyWithoutUserInput
+    subscription?: UserSubscriptionCreateNestedOneWithoutUserInput
+    paymentCards?: PaymentCardCreateNestedManyWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
+    loginHistories?: UserLoginHistoryCreateNestedManyWithoutUserInput
+    planHistories?: UserPlanHistoryCreateNestedManyWithoutUserInput
+    auditLogs?: AdminAuditLogCreateNestedManyWithoutTargetUserInput
+  }
+
+  export type UserUncheckedCreateWithoutActivitiesInput = {
+    userId?: string
+    username: string
+    email: string
+    password?: string | null
+    provider?: $Enums.AuthProvider
+    socialId?: string | null
+    name?: string | null
+    phone?: string | null
+    marketingConsent?: boolean
+    isTempPassword?: boolean
+    planType?: $Enums.PlanType
+    status?: $Enums.UserStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    watchlist?: UserWatchlistUncheckedCreateNestedManyWithoutUserInput
+    watchlistThemes?: UserWatchlistThemeUncheckedCreateNestedManyWithoutUserInput
+    rsFilterPresets?: RsFilterPresetUncheckedCreateNestedManyWithoutUserInput
+    searchFilterPresets?: SearchFilterPresetUncheckedCreateNestedManyWithoutUserInput
+    apiCallLogs?: KiwoomApiCallLogUncheckedCreateNestedManyWithoutUserInput
+    subscription?: UserSubscriptionUncheckedCreateNestedOneWithoutUserInput
+    paymentCards?: PaymentCardUncheckedCreateNestedManyWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
+    loginHistories?: UserLoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    planHistories?: UserPlanHistoryUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: AdminAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+  }
+
+  export type UserCreateOrConnectWithoutActivitiesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutActivitiesInput, UserUncheckedCreateWithoutActivitiesInput>
+  }
+
+  export type UserUpsertWithoutActivitiesInput = {
+    update: XOR<UserUpdateWithoutActivitiesInput, UserUncheckedUpdateWithoutActivitiesInput>
+    create: XOR<UserCreateWithoutActivitiesInput, UserUncheckedCreateWithoutActivitiesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutActivitiesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutActivitiesInput, UserUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type UserUpdateWithoutActivitiesInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+    socialId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isTempPassword?: BoolFieldUpdateOperationsInput | boolean
+    planType?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    watchlist?: UserWatchlistUpdateManyWithoutUserNestedInput
+    watchlistThemes?: UserWatchlistThemeUpdateManyWithoutUserNestedInput
+    rsFilterPresets?: RsFilterPresetUpdateManyWithoutUserNestedInput
+    searchFilterPresets?: SearchFilterPresetUpdateManyWithoutUserNestedInput
+    apiCallLogs?: KiwoomApiCallLogUpdateManyWithoutUserNestedInput
+    subscription?: UserSubscriptionUpdateOneWithoutUserNestedInput
+    paymentCards?: PaymentCardUpdateManyWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
+    loginHistories?: UserLoginHistoryUpdateManyWithoutUserNestedInput
+    planHistories?: UserPlanHistoryUpdateManyWithoutUserNestedInput
+    auditLogs?: AdminAuditLogUpdateManyWithoutTargetUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutActivitiesInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+    socialId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    marketingConsent?: BoolFieldUpdateOperationsInput | boolean
+    isTempPassword?: BoolFieldUpdateOperationsInput | boolean
+    planType?: EnumPlanTypeFieldUpdateOperationsInput | $Enums.PlanType
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    watchlist?: UserWatchlistUncheckedUpdateManyWithoutUserNestedInput
+    watchlistThemes?: UserWatchlistThemeUncheckedUpdateManyWithoutUserNestedInput
+    rsFilterPresets?: RsFilterPresetUncheckedUpdateManyWithoutUserNestedInput
+    searchFilterPresets?: SearchFilterPresetUncheckedUpdateManyWithoutUserNestedInput
+    apiCallLogs?: KiwoomApiCallLogUncheckedUpdateManyWithoutUserNestedInput
+    subscription?: UserSubscriptionUncheckedUpdateOneWithoutUserNestedInput
+    paymentCards?: PaymentCardUncheckedUpdateManyWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
+    loginHistories?: UserLoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    planHistories?: UserPlanHistoryUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: AdminAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
   }
 
   export type CompanyCreateManyThemeInput = {
@@ -61078,6 +63271,7 @@ export namespace Prisma {
     logId?: string
     adminId: string
     action: $Enums.AdminAuditAction
+    targetAdminId?: string | null
     targetScope?: string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -61086,6 +63280,18 @@ export namespace Prisma {
     failureCode?: string | null
     ipAddress?: string | null
     userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type UserActivityCreateManyUserInput = {
+    activityId?: bigint | number
+    sessionId: string
+    eventName: string
+    screen?: string | null
+    viewType?: string | null
+    searchQuery?: string | null
+    resultCount?: number | null
+    occurredAt: Date | string
     createdAt?: Date | string
   }
 
@@ -61385,12 +63591,14 @@ export namespace Prisma {
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     admin?: AdminUpdateOneRequiredWithoutAuditLogsNestedInput
+    targetAdmin?: AdminUpdateOneWithoutTargetedAuditLogsNestedInput
   }
 
   export type AdminAuditLogUncheckedUpdateWithoutTargetUserInput = {
     logId?: StringFieldUpdateOperationsInput | string
     adminId?: StringFieldUpdateOperationsInput | string
     action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetAdminId?: NullableStringFieldUpdateOperationsInput | string | null
     targetScope?: NullableStringFieldUpdateOperationsInput | string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -61406,6 +63614,7 @@ export namespace Prisma {
     logId?: StringFieldUpdateOperationsInput | string
     adminId?: StringFieldUpdateOperationsInput | string
     action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetAdminId?: NullableStringFieldUpdateOperationsInput | string | null
     targetScope?: NullableStringFieldUpdateOperationsInput | string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -61414,6 +63623,42 @@ export namespace Prisma {
     failureCode?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserActivityUpdateWithoutUserInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserActivityUncheckedUpdateWithoutUserInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserActivityUncheckedUpdateManyWithoutUserInput = {
+    activityId?: BigIntFieldUpdateOperationsInput | bigint | number
+    sessionId?: StringFieldUpdateOperationsInput | string
+    eventName?: StringFieldUpdateOperationsInput | string
+    screen?: NullableStringFieldUpdateOperationsInput | string | null
+    viewType?: NullableStringFieldUpdateOperationsInput | string | null
+    searchQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    resultCount?: NullableIntFieldUpdateOperationsInput | number | null
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -61658,6 +63903,23 @@ export namespace Prisma {
     logId?: string
     action: $Enums.AdminAuditAction
     targetUserId?: string | null
+    targetAdminId?: string | null
+    targetScope?: string | null
+    beforeValue?: NullableJsonNullValueInput | InputJsonValue
+    afterValue?: NullableJsonNullValueInput | InputJsonValue
+    reason?: string | null
+    success?: boolean
+    failureCode?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AdminAuditLogCreateManyTargetAdminInput = {
+    logId?: string
+    adminId: string
+    action: $Enums.AdminAuditAction
+    targetUserId?: string | null
     targetScope?: string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -61694,12 +63956,14 @@ export namespace Prisma {
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     targetUser?: UserUpdateOneWithoutAuditLogsNestedInput
+    targetAdmin?: AdminUpdateOneWithoutTargetedAuditLogsNestedInput
   }
 
   export type AdminAuditLogUncheckedUpdateWithoutAdminInput = {
     logId?: StringFieldUpdateOperationsInput | string
     action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
     targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAdminId?: NullableStringFieldUpdateOperationsInput | string | null
     targetScope?: NullableStringFieldUpdateOperationsInput | string | null
     beforeValue?: NullableJsonNullValueInput | InputJsonValue
     afterValue?: NullableJsonNullValueInput | InputJsonValue
@@ -61713,6 +63977,55 @@ export namespace Prisma {
 
   export type AdminAuditLogUncheckedUpdateManyWithoutAdminInput = {
     logId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAdminId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetScope?: NullableStringFieldUpdateOperationsInput | string | null
+    beforeValue?: NullableJsonNullValueInput | InputJsonValue
+    afterValue?: NullableJsonNullValueInput | InputJsonValue
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    success?: BoolFieldUpdateOperationsInput | boolean
+    failureCode?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogUpdateWithoutTargetAdminInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetScope?: NullableStringFieldUpdateOperationsInput | string | null
+    beforeValue?: NullableJsonNullValueInput | InputJsonValue
+    afterValue?: NullableJsonNullValueInput | InputJsonValue
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    success?: BoolFieldUpdateOperationsInput | boolean
+    failureCode?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: AdminUpdateOneRequiredWithoutAuditLogsNestedInput
+    targetUser?: UserUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AdminAuditLogUncheckedUpdateWithoutTargetAdminInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
+    action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
+    targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetScope?: NullableStringFieldUpdateOperationsInput | string | null
+    beforeValue?: NullableJsonNullValueInput | InputJsonValue
+    afterValue?: NullableJsonNullValueInput | InputJsonValue
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    success?: BoolFieldUpdateOperationsInput | boolean
+    failureCode?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminAuditLogUncheckedUpdateManyWithoutTargetAdminInput = {
+    logId?: StringFieldUpdateOperationsInput | string
+    adminId?: StringFieldUpdateOperationsInput | string
     action?: EnumAdminAuditActionFieldUpdateOperationsInput | $Enums.AdminAuditAction
     targetUserId?: NullableStringFieldUpdateOperationsInput | string | null
     targetScope?: NullableStringFieldUpdateOperationsInput | string | null
